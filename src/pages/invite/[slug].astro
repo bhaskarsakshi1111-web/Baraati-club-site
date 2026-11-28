@@ -6,6 +6,7 @@ import ToranRule from '../../components/ToranRule.astro';
 import logo from '../../assets/brand/logo-round.png';
 import { invites, type Invite } from '../../data/invites';
 import { whatsappLink } from '../../data/site';
+import { inviteFacts, fmtDay, fmtDate, fmtTime, dayNum, monShort, pdfHref, pdfExists } from '../../data/invite-format';
 
 export function getStaticPaths() {
   return invites.map((invite) => ({ params: { slug: invite.slug }, props: { invite } }));
@@ -14,36 +15,23 @@ export function getStaticPaths() {
 interface Props { invite: Invite }
 const { invite } = Astro.props;
 
-const TZ = 'Asia/Kolkata';
-const at = (date: string, time: string) => new Date(`${date}T${time}:00+05:30`);
-const fmtDay = (d: Date) => d.toLocaleDateString('en-IN', { weekday: 'long', timeZone: TZ });
-const fmtDate = (d: Date) => d.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: TZ });
-const fmtTime = (d: Date) => d.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: TZ }).replace(/\s?([ap])\.?m\.?/i, ' $1m');
-const dayNum = (d: Date) => d.toLocaleDateString('en-IN', { day: '2-digit', timeZone: TZ });
-const monShort = (d: Date) => d.toLocaleDateString('en-IN', { month: 'short', timeZone: TZ });
 const gcal = (d: Date) => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
 
-const couple = `${invite.partnerA} & ${invite.partnerB}`;
+const { couple, main, span, dotDate, rsvpBy, events: dated } = inviteFacts(invite);
 const mood = invite.moodPhotos ?? false;
 const [lead, ...restPhotos] = invite.gallery ?? [];
-const events = invite.events.map((e) => {
-  const start = at(e.date, e.start);
-  const end = at(e.date, e.end);
+const pdf = pdfExists(invite.slug) ? pdfHref(invite.slug) : null;
+const events = dated.map((e) => {
   const calUrl =
     'https://calendar.google.com/calendar/render?action=TEMPLATE' +
     `&text=${encodeURIComponent(`${e.name} · ${couple}`)}` +
-    `&dates=${gcal(start)}/${gcal(end)}` +
-    `&details=${encodeURIComponent(`${e.note}\nDress: ${e.dress}`)}` +
+    `&dates=${gcal(e.start)}/${gcal(e.end)}` +
+    `&details=${encodeURIComponent(`${e.note}
+Dress: ${e.dress}`)}` +
     `&location=${encodeURIComponent(`${e.venue}, ${e.area}`)}`;
   const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.mapQuery)}`;
-  return { ...e, start, end, calUrl, mapUrl };
+  return { ...e, calUrl, mapUrl };
 });
-const main = events.find((e) => e.isMain) ?? events[0];
-const first = events[0];
-const last = events[events.length - 1];
-const dotDate = main.start.toLocaleDateString('en-GB', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: TZ }).split('/').join(' · ');
-const rsvpBy = fmtDate(at(invite.rsvpBy, '12:00'));
-const span = `${dayNum(first.start)}–${dayNum(last.start)} ${first.start.toLocaleDateString('en-IN', { month: 'long', year: 'numeric', timeZone: TZ })}`;
 
 const title = `${couple} · Wedding invitation`;
 const description = `${invite.hosts} invite you to the wedding of ${couple}, ${span}, ${invite.city}.`;
@@ -112,6 +100,7 @@ const pageUrl = new URL(Astro.url.pathname, Astro.site);
               <a class="btn" href="#rsvp">Reply to the invitation <Icon name="arrow" /></a>
               <a class="btn btn--ghost" href="#functions">See the functions</a>
             </div>
+            {pdf && <a class="link-arrow" href={pdf} download={`${invite.partnerA}-${invite.partnerB}-invitation.pdf`} data-reveal>Download the card (PDF) <Icon name="arrow" /></a>}
           </div>
           <div class="opening-frame arch" data-reveal-mask>
             <Image src={invite.cover} alt={invite.coverAlt} widths={[480, 800, 1100]} sizes="(max-width: 900px) 90vw, 40vw" loading="eager" />
@@ -309,7 +298,10 @@ const pageUrl = new URL(Astro.url.pathname, Astro.site);
       <footer class="signoff">
         <div class="wrap signoff-inner">
           <p class="signoff-names">{invite.partnerA} <em>&amp;</em> {invite.partnerB}</p>
-          <button class="link-arrow share" type="button" data-share data-title={title}>Share this invitation <Icon name="arrow" /></button>
+          <div class="signoff-links">
+            <button class="link-arrow share" type="button" data-share data-title={title}>Share this invitation <Icon name="arrow" /></button>
+            {pdf && <a class="link-arrow" href={pdf} download={`${invite.partnerA}-${invite.partnerB}-invitation.pdf`}>Download as PDF <Icon name="arrow" /></a>}
+          </div>
           <p class="share-status" role="status" data-share-status></p>
           <a class="credit" href="/" aria-label="Invitation designed by The Baraati Club">
             <Image src={logo} alt="" width={72} height={72} />
@@ -630,6 +622,7 @@ const pageUrl = new URL(Astro.url.pathname, Astro.site);
   .signoff-inner { display: grid; justify-items: center; gap: 1.5rem; }
   .signoff-names { font-family: var(--font-display); font-size: var(--step-3); }
   .signoff-names em { color: var(--gold-text); }
+  .signoff-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem 2.5rem; }
   .share { background: none; border-width: 0 0 1px; cursor: pointer; font-family: var(--font-body); }
   .share-status { min-height: 1.5em; font-size: 0.92rem; color: var(--ink-soft); }
   .credit { display: grid; grid-template-columns: auto auto; gap: 1rem; align-items: center; text-align: left; text-decoration: none; color: var(--ink-soft); font-size: 0.85rem; line-height: 1.45; padding-top: 2rem; border-top: 1px solid var(--line); margin-top: 1rem; }

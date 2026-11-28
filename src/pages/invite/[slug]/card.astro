@@ -1,0 +1,201 @@
+---
+/**
+ * The printable A5 card for an invite. `npm run invite-pdf` prints this page to
+ * public/invites/<slug>.pdf, and the online invite then offers it as a download.
+ */
+import '../../../styles/global.css';
+import { Image } from 'astro:assets';
+import QRCode from 'qrcode';
+import ToranRule from '../../../components/ToranRule.astro';
+import logo from '../../../assets/brand/logo-round.png';
+import { invites, type Invite } from '../../../data/invites';
+import { inviteFacts, fmtDay, fmtTime, dayNum, monShort } from '../../../data/invite-format';
+
+export function getStaticPaths() {
+  return invites.map((invite) => ({ params: { slug: invite.slug }, props: { invite } }));
+}
+
+interface Props { invite: Invite }
+const { invite } = Astro.props;
+const { couple, events, span, dotDate, rsvpBy } = inviteFacts(invite);
+const mood = invite.moodPhotos ?? false;
+const hosts = invite.hosts.split(' and ');
+
+const onlineUrl = new URL(`/invite/${invite.slug}/`, Astro.site).toString();
+const qr = await QRCode.toString(onlineUrl, {
+  type: 'svg', margin: 0, errorCorrectionLevel: 'M',
+  color: { dark: '#350914', light: '#ffffff' },
+});
+const help = (invite.hospitality ?? []).slice(0, 3);
+---
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{couple} · Wedding invitation card</title>
+    <meta name="robots" content="noindex, nofollow" />
+  </head>
+  <body>
+    <!-- 1 · Cover -->
+    <section class="page page--maroon cover">
+      <p class="invocation" lang="hi">{invite.invocation}</p>
+      <div class="cover-frame arch">
+        <Image src={invite.cover} alt={invite.coverAlt} width={900} loading="eager" />
+        {mood && <span class="mood-tag">Mood</span>}
+      </div>
+      <h1 class="cover-names">{invite.partnerA} <em>&amp;</em> {invite.partnerB}</h1>
+      <p class="cover-date">{dotDate}</p>
+      <p class="cover-city">{invite.city}</p>
+    </section>
+
+    <!-- 2 · The invitation -->
+    <section class="page invitation">
+      <p class="invocation invocation--ink" lang="hi">{invite.invocation}</p>
+      <p class="blessing">With the blessings of our elders</p>
+      <p class="hosts">
+        {hosts.map((h, i) => <>{i > 0 && <span class="and">and</span>}<span>{h}</span></>)}
+      </p>
+      <p class="line">{invite.invitationLine}</p>
+      <h2 class="names">
+        <span>{invite.partnerA}</span>
+        <em>&amp;</em>
+        <span>{invite.partnerB}</span>
+      </h2>
+      <ToranRule class="toran" center />
+      <p class="span"><span class="num">{span}</span><span class="dot">·</span>{invite.city}</p>
+    </section>
+
+    <!-- 3 · The wedding week -->
+    <section class="page week">
+      <h2 class="page-title">The wedding week</h2>
+      <ToranRule class="toran" />
+      <ol class="ledger">
+        {events.map((e) => (
+          <li>
+            <p class="date">
+              <span class="num day">{dayNum(e.start)}</span>
+              <span class="mon">{monShort(e.start)}</span>
+              <span class="dow">{fmtDay(e.start)}</span>
+            </p>
+            <div class="what">
+              <h3>{e.name} <span class="hi" lang="hi">{e.devanagari}</span></h3>
+              <p class="facts"><span class="num">{fmtTime(e.start)} – {fmtTime(e.end)}</span> · {e.venue}, {e.area}</p>
+              <p class="dress"><span class="k">Dress</span>{e.dress}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <!-- 4 · Reply -->
+    <section class="page page--maroon reply">
+      <h2 class="page-title">Will you join us?</h2>
+      <ToranRule class="toran" />
+      <p class="reply-by">Kindly reply by <span class="num">{rsvpBy}</span>.</p>
+
+      <div class="qr-row">
+        <div class="qr" set:html={qr} aria-label="QR code to the online invitation" role="img" />
+        <div class="qr-copy">
+          <p class="qr-title">Scan to reply</p>
+          <p>The online invitation has directions to every venue, calendar reminders{invite.film ? ', our film' : ''}{invite.gallery?.length ? ' and our photographs' : ''}.</p>
+          <p class="url">{onlineUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')}</p>
+        </div>
+      </div>
+
+      {help.length > 0 && (
+        <ul class="help">
+          {help.map((h) => <li><span class="k">{h.title}</span><p>{h.text}</p></li>)}
+        </ul>
+      )}
+
+      <div class="credit">
+        <Image src={logo} alt="" width={120} height={120} loading="eager" />
+        <p>Invitation designed by<br /><strong>The Baraati Club</strong> · thebaraaticlub.com</p>
+      </div>
+    </section>
+  </body>
+</html>
+
+<style is:global>
+  @page { size: 148mm 210mm; margin: 0; }
+  html, body { margin: 0; padding: 0; background: #ccc; }
+  body { font-size: 9.5pt; line-height: 1.5; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  @media print { html, body { background: none; } }
+
+  .page {
+    position: relative; box-sizing: border-box;
+    width: 148mm; height: 210mm; overflow: hidden;
+    margin: 0 auto 8mm; padding: 16mm 14mm;
+    background: var(--porcelain); color: var(--ink);
+    display: flex; flex-direction: column; align-items: center;
+    break-after: page; page-break-after: always;
+  }
+  .page:last-child { break-after: auto; page-break-after: auto; margin-bottom: 0; }
+  @media print { .page { margin: 0; } }
+  /* A gold hairline frame, inset, on every page */
+  .page::before { content: ''; position: absolute; inset: 6mm; border: 1px solid var(--gold-soft); pointer-events: none; }
+  .page--maroon { background: var(--maroon-deep); color: var(--on-maroon); }
+  .page--maroon::before { border-color: rgba(200, 150, 62, 0.4); }
+
+  .num { font-family: var(--font-body); font-variant-numeric: lining-nums tabular-nums; }
+  .invocation { font-family: 'Tiro Devanagari Hindi', var(--font-display); font-size: 10pt; color: var(--gold); margin: 0; }
+  .invocation--ink { color: var(--gold-text); }
+  em { font-family: 'Cormorant Garamond', var(--font-display); font-style: italic; font-weight: 500; }
+  .toran { width: 46mm !important; height: 3mm !important; margin: 4mm 0 0 !important; color: var(--gold); }
+  .page-title { font-size: 21pt; margin: 0; }
+
+  /* 1 · Cover */
+  .cover { justify-content: center; gap: 5mm; text-align: center; }
+  .cover-frame { position: relative; width: 66mm; height: 88mm; outline: 1px solid rgba(200, 150, 62, 0.45); outline-offset: 2.5mm; margin: 3mm 0 4mm; }
+  .cover-frame img { width: 100%; height: 100%; object-fit: cover; }
+  .cover .mood-tag { font-size: 5.5pt; right: 2mm; bottom: 2mm; }
+  .cover-names { font-size: 32pt; line-height: 1.05; letter-spacing: -0.02em; color: var(--on-maroon); }
+  .cover-names em { color: var(--gold); }
+  .cover-date { font-family: var(--font-body); font-weight: 300; font-size: 11pt; letter-spacing: 0.32em; color: var(--on-maroon-soft); margin: 0; font-variant-numeric: lining-nums tabular-nums; }
+  .cover-city { font-size: 7pt; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold); margin: 0; }
+
+  /* 2 · Invitation */
+  .invitation { justify-content: center; text-align: center; gap: 4.5mm; }
+  .blessing { font-family: 'Cormorant Garamond', var(--font-display); font-style: italic; font-weight: 500; font-size: 12pt; color: var(--ink-soft); margin: 2mm 0 0; }
+  .hosts { display: grid; gap: 0.5mm; font-family: var(--font-display); font-size: 11.5pt; line-height: 1.35; margin: 0; }
+  .hosts .and { font-family: 'Cormorant Garamond', var(--font-display); font-style: italic; font-weight: 500; color: var(--gold-text); font-size: 11pt; }
+  .line { font-size: 9.5pt; color: var(--ink-soft); max-width: 88mm; margin: 0; }
+  .names { display: grid; font-size: 38pt; line-height: 1; letter-spacing: -0.025em; margin: 4mm 0 0; }
+  .names em { color: var(--gold-text); font-size: 0.62em; line-height: 1.25; }
+  .span { display: flex; gap: 2.5mm; align-items: center; margin: 2mm 0 0; font-size: 7pt; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; }
+  .span .dot { color: var(--gold-text); }
+
+  /* 3 · Week */
+  .week { align-items: stretch; }
+  .ledger { list-style: none; margin: 7mm 0 0; padding: 0; border-top: 1px solid var(--line); }
+  .ledger li { display: grid; grid-template-columns: 21mm 1fr; gap: 5mm; padding: 3.6mm 0; border-bottom: 1px solid var(--line); }
+  .date { display: grid; justify-items: start; margin: 0; line-height: 1.15; }
+  .date .day { font-size: 21pt; font-weight: 300; color: var(--gold-text); line-height: 1; }
+  .date .mon { font-size: 6.5pt; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; margin-top: 1mm; }
+  .date .dow { font-size: 6.5pt; color: var(--ink-soft); letter-spacing: 0.06em; }
+  .what h3 { font-size: 13.5pt; margin: 0 0 1mm; }
+  .what .hi { font-family: 'Tiro Devanagari Hindi', var(--font-display); font-size: 9pt; color: var(--gold-text); margin-left: 1.5mm; }
+  .facts, .dress { margin: 0; font-size: 8pt; line-height: 1.5; }
+  .dress { color: var(--ink-soft); }
+  .k { font-size: 6pt; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; margin-right: 2mm; color: var(--ink); }
+
+  /* 4 · Reply */
+  .reply { align-items: stretch; }
+  .reply .page-title { color: var(--on-maroon); }
+  .reply-by { margin: 4mm 0 0; font-size: 10pt; color: var(--on-maroon-soft); }
+  .qr-row { display: grid; grid-template-columns: 34mm 1fr; gap: 6mm; align-items: center; margin-top: 8mm; padding: 6mm 0; border-top: 1px solid var(--line-on-maroon); border-bottom: 1px solid var(--line-on-maroon); }
+  .qr { background: #fff; padding: 2.5mm; width: 34mm; height: 34mm; box-sizing: border-box; }
+  .qr svg { display: block; width: 100%; height: 100%; }
+  .qr-copy p { margin: 0; font-size: 8.5pt; color: var(--on-maroon-soft); }
+  .qr-copy .qr-title { font-family: var(--font-display); font-size: 14pt; color: var(--on-maroon); margin-bottom: 1.5mm; }
+  .qr-copy .url { margin-top: 2mm; font-size: 6.5pt; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+  .help { list-style: none; margin: 5mm 0 0; padding: 0; }
+  .help li { display: grid; grid-template-columns: 21mm 1fr; gap: 5mm; padding: 2.4mm 0; border-bottom: 1px solid var(--line-on-maroon); }
+  .help .k { color: var(--gold); padding-top: 0.6mm; }
+  .help p { margin: 0; font-size: 7.8pt; line-height: 1.45; color: var(--on-maroon-soft); }
+  .credit { margin-top: auto; display: flex; align-items: center; justify-content: center; gap: 3mm; }
+  .credit img { width: 11mm; height: 11mm; }
+  .credit p { margin: 0; font-size: 6.5pt; line-height: 1.5; color: var(--on-maroon-soft); }
+  .credit strong { font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--on-maroon); }
+</style>
