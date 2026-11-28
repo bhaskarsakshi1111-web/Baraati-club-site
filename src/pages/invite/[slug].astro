@@ -1,0 +1,684 @@
+---
+import '../../styles/global.css';
+import { Image, getImage } from 'astro:assets';
+import Icon from '../../components/Icon.astro';
+import ToranRule from '../../components/ToranRule.astro';
+import logo from '../../assets/brand/logo-round.png';
+import { invites, type Invite } from '../../data/invites';
+import { whatsappLink } from '../../data/site';
+
+export function getStaticPaths() {
+  return invites.map((invite) => ({ params: { slug: invite.slug }, props: { invite } }));
+}
+
+interface Props { invite: Invite }
+const { invite } = Astro.props;
+
+const TZ = 'Asia/Kolkata';
+const at = (date: string, time: string) => new Date(`${date}T${time}:00+05:30`);
+const fmtDay = (d: Date) => d.toLocaleDateString('en-IN', { weekday: 'long', timeZone: TZ });
+const fmtDate = (d: Date) => d.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: TZ });
+const fmtTime = (d: Date) => d.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: TZ }).replace(/\s?([ap])\.?m\.?/i, ' $1m');
+const dayNum = (d: Date) => d.toLocaleDateString('en-IN', { day: '2-digit', timeZone: TZ });
+const monShort = (d: Date) => d.toLocaleDateString('en-IN', { month: 'short', timeZone: TZ });
+const gcal = (d: Date) => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+
+const couple = `${invite.partnerA} & ${invite.partnerB}`;
+const mood = invite.moodPhotos ?? false;
+const [lead, ...restPhotos] = invite.gallery ?? [];
+const events = invite.events.map((e) => {
+  const start = at(e.date, e.start);
+  const end = at(e.date, e.end);
+  const calUrl =
+    'https://calendar.google.com/calendar/render?action=TEMPLATE' +
+    `&text=${encodeURIComponent(`${e.name} · ${couple}`)}` +
+    `&dates=${gcal(start)}/${gcal(end)}` +
+    `&details=${encodeURIComponent(`${e.note}\nDress: ${e.dress}`)}` +
+    `&location=${encodeURIComponent(`${e.venue}, ${e.area}`)}`;
+  const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.mapQuery)}`;
+  return { ...e, start, end, calUrl, mapUrl };
+});
+const main = events.find((e) => e.isMain) ?? events[0];
+const first = events[0];
+const last = events[events.length - 1];
+const dotDate = main.start.toLocaleDateString('en-GB', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: TZ }).split('/').join(' · ');
+const rsvpBy = fmtDate(at(invite.rsvpBy, '12:00'));
+const span = `${dayNum(first.start)}–${dayNum(last.start)} ${first.start.toLocaleDateString('en-IN', { month: 'long', year: 'numeric', timeZone: TZ })}`;
+
+const title = `${couple} · Wedding invitation`;
+const description = `${invite.hosts} invite you to the wedding of ${couple}, ${span}, ${invite.city}.`;
+const og = await getImage({ src: invite.cover, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+const ogUrl = new URL(og.src, Astro.site);
+const pageUrl = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#350914" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('gate-on');
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('js-motion');
+      })();
+    </script>
+  </head>
+  <body>
+    <!-- The envelope: a maroon cover that lifts when the guest opens the invitation -->
+    <div class="gate" data-gate role="dialog" aria-modal="true" aria-labelledby="gate-names">
+      <div class="gate-inner">
+        <p class="invocation" lang="hi">{invite.invocation}</p>
+        <div class="gate-frame arch">
+          <Image src={invite.cover} alt="" widths={[360, 560]} sizes="15rem" loading="eager" />
+          {mood && <span class="mood-tag">Mood</span>}
+        </div>
+        <p class="gate-names" id="gate-names">{invite.partnerA} <em>&amp;</em> {invite.partnerB}</p>
+        <p class="gate-date">{dotDate}</p>
+        <button class="btn" type="button" data-open>Open the invitation</button>
+      </div>
+    </div>
+
+    <main id="main" data-page>
+      <!-- Opening -->
+      <section class="opening" aria-labelledby="names">
+        <div class="wrap opening-grid">
+          <div class="opening-copy">
+            <p class="invocation invocation--light" lang="hi" data-reveal>{invite.invocation}</p>
+            <h1 id="names" class="names" data-reveal>
+              <span>{invite.partnerA}</span>
+              <em class="amp">&amp;</em>
+              <span>{invite.partnerB}</span>
+            </h1>
+            <ToranRule />
+            <p class="hosts" data-reveal>{invite.hosts.split(' and ').map((h, i) => <>{i > 0 && <span class="hosts-and">and</span>}<span class="hosts-line">{h}</span></>)}</p>
+            <p class="lede" data-reveal>{invite.invitationLine}</p>
+            <p class="when" data-reveal><span class="num">{span}</span><span aria-hidden="true">·</span>{invite.city}</p>
+            <div class="btn-row" data-reveal>
+              <a class="btn" href="#rsvp">Reply to the invitation <Icon name="arrow" /></a>
+              <a class="btn btn--ghost" href="#functions">See the functions</a>
+            </div>
+          </div>
+          <div class="opening-frame arch" data-reveal-mask>
+            <Image src={invite.cover} alt={invite.coverAlt} widths={[480, 800, 1100]} sizes="(max-width: 900px) 90vw, 40vw" loading="eager" />
+            {mood && <span class="mood-tag">Mood</span>}
+          </div>
+        </div>
+      </section>
+
+      <!-- Countdown -->
+      {invite.showCountdown !== false && <section class="section--maroon countdown" aria-labelledby="countdown-title">
+        <div class="wrap countdown-grid">
+          <h2 id="countdown-title" class="h3" data-reveal>Until the {main.name.toLowerCase()}</h2>
+          <div class="clock" data-countdown={main.start.toISOString()} data-reveal>
+            <p class="clock-static">{fmtDay(main.start)}, {fmtDate(main.start)} at {fmtTime(main.start)}</p>
+            <ol class="clock-units" aria-hidden="true">
+              <li><span class="num" data-unit="d">00</span>Days</li>
+              <li><span class="num" data-unit="h">00</span>Hours</li>
+              <li><span class="num" data-unit="m">00</span>Minutes</li>
+              <li><span class="num" data-unit="s">00</span>Seconds</li>
+            </ol>
+          </div>
+        </div>
+      </section>}
+
+      <!-- Functions ledger -->
+      <section class="section" id="functions" aria-labelledby="functions-title">
+        <div class="wrap">
+          <div class="section-head" data-reveal>
+            <h2 id="functions-title" class="h2">The wedding week</h2>
+            <ToranRule />
+            <p class="lede">{events.length} functions across {invite.city}. Each one has its own dress code, so do read on.</p>
+          </div>
+          <ol class="ledger">
+            {events.map((e) => (
+              <li class="row" data-reveal>
+                <div class="row-frame arch">
+                  <Image src={e.image} alt={e.imageAlt} widths={[240, 400]} sizes="9rem" />
+                  {mood && <span class="mood-tag">Mood</span>}
+                </div>
+                <p class="row-date">
+                  <span class="num day">{dayNum(e.start)}</span>
+                  <span class="mon">{monShort(e.start)}</span>
+                  <span class="dow">{fmtDay(e.start)}</span>
+                </p>
+                <div class="row-body">
+                  <h3 class="row-name">{e.name}</h3>
+                  <p class="row-hi" lang="hi">{e.devanagari}</p>
+                  <p class="row-note">{e.note}</p>
+                </div>
+                <dl class="row-facts">
+                  <div><dt>Time</dt><dd class="num">{fmtTime(e.start)} – {fmtTime(e.end)}</dd></div>
+                  <div><dt>Venue</dt><dd>{e.venue}, {e.area}</dd></div>
+                  <div><dt>Dress</dt><dd>{e.dress}</dd></div>
+                </dl>
+                <div class="row-actions">
+                  <a class="link-arrow" href={e.mapUrl} target="_blank" rel="noopener">Directions <Icon name="arrow" /></a>
+                  <a class="link-arrow" href={e.calUrl} target="_blank" rel="noopener">Add to calendar <Icon name="plus" /></a>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <!-- Story -->
+      {invite.story && <section class="section section--tint story" aria-labelledby="story-title">
+        <div class="wrap story-grid">
+          <div class="story-frame arch" data-reveal-mask>
+            <Image src={invite.story.image} alt={invite.story.imageAlt} widths={[480, 800]} sizes="(max-width: 900px) 80vw, 32vw" />
+            {mood && <span class="mood-tag">Mood</span>}
+          </div>
+          <div class="story-copy" data-reveal>
+            <h2 id="story-title" class="h2">{invite.story.heading}</h2>
+            <ToranRule />
+            <div class="prose">{invite.story.text.map((t) => <p>{t}</p>)}</div>
+            <p class="sign">{couple}</p>
+          </div>
+        </div>
+      </section>}
+
+      <!-- Film -->
+      {invite.film && (
+        <section class="section film" aria-labelledby="film-title">
+          <div class="wrap">
+            <div class="section-head" data-reveal>
+              <h2 id="film-title" class="h2">{invite.film.heading}</h2>
+              <ToranRule />
+            </div>
+            <figure class="film-frame" data-reveal-mask>
+              {invite.film.youtubeId ? (
+                <button class="film-play" type="button" data-film={invite.film.youtubeId} aria-label={`Play ${invite.film.heading}`}>
+                  <Image src={invite.film.poster} alt={invite.film.posterAlt} widths={[640, 1100, 1600]} sizes="(max-width: 1320px) 92vw, 1200px" />
+                  <span class="film-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg></span>
+                </button>
+              ) : (
+                <div class="film-play is-placeholder">
+                  <Image src={invite.film.poster} alt={invite.film.posterAlt} widths={[640, 1100, 1600]} sizes="(max-width: 1320px) 92vw, 1200px" />
+                  <span class="film-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg></span>
+                  {mood && <span class="mood-tag">Mood</span>}
+                </div>
+              )}
+              <figcaption class="film-caption">{invite.film.caption}</figcaption>
+            </figure>
+          </div>
+        </section>
+      )}
+
+      <!-- Gallery -->
+      {lead && (
+        <section class="section section--tint gallery" aria-labelledby="gallery-title">
+          <div class="wrap">
+            <div class="section-head" data-reveal>
+              <h2 id="gallery-title" class="h2">Moments so far</h2>
+              <ToranRule />
+            </div>
+            <div class="gallery-grid">
+              <div class="g-lead arch" data-reveal-mask>
+                <Image src={lead.image} alt={lead.alt} widths={[480, 800, 1100]} sizes="(max-width: 900px) 92vw, 40vw" />
+                {mood && <span class="mood-tag">Mood</span>}
+              </div>
+              {restPhotos.map((p) => (
+                <div class="g-item" data-reveal-mask>
+                  <Image src={p.image} alt={p.alt} widths={[400, 700]} sizes="(max-width: 900px) 45vw, 25vw" />
+                  {mood && <span class="mood-tag">Mood</span>}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <!-- RSVP -->
+      <section class="section rsvp" id="rsvp" aria-labelledby="rsvp-title">
+        <div class="wrap rsvp-grid">
+          <div class="rsvp-head" data-reveal>
+            <h2 id="rsvp-title" class="h2">Will you join us?</h2>
+            <ToranRule />
+            <p class="lede">Kindly reply by <span class="num">{rsvpBy}</span>, so we can plan seating, stay and food for everyone.</p>
+            <p class="hint">Your reply opens in WhatsApp, ready to send.</p>
+          </div>
+          <form class="form" data-rsvp data-wa={invite.rsvpWhatsapp} data-couple={couple} novalidate data-reveal>
+            <div class="field">
+              <label for="guest">Your name</label>
+              <input id="guest" name="guest" type="text" autocomplete="name" required aria-describedby="guest-error" />
+              <p class="error" id="guest-error" hidden>Please tell us your name.</p>
+            </div>
+            <div class="field" role="group" aria-labelledby="reply-label">
+              <p class="label" id="reply-label">Your reply</p>
+              <div class="chips">
+                <label class="chip"><input type="radio" name="reply" value="yes" checked /><span>Joyfully accepts</span></label>
+                <label class="chip"><input type="radio" name="reply" value="no" /><span>Regretfully declines</span></label>
+              </div>
+            </div>
+            <div class="field" role="group" aria-labelledby="attend-label" data-if-yes>
+              <p class="label" id="attend-label">Which functions will you attend?</p>
+              <div class="chips">
+                {events.map((e) => (
+                  <label class="chip"><input type="checkbox" name="functions" value={e.name} checked /><span>{e.name}</span></label>
+                ))}
+              </div>
+            </div>
+            <div class="field" data-if-yes>
+              <label for="count">Number of guests, including you</label>
+              <select id="count" name="count">{[1, 2, 3, 4, 5, 6].map((n) => <option value={n}>{n}</option>)}</select>
+            </div>
+            <div class="field">
+              <label for="msg">A note for the couple <span class="opt">(optional)</span></label>
+              <textarea id="msg" name="msg" rows="3"></textarea>
+            </div>
+            <button class="btn btn--maroon submit" type="submit"><Icon name="whatsapp" />Send reply on WhatsApp</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Hospitality -->
+      {invite.hospitality && <section class="section section--maroon help" aria-labelledby="help-title">
+        <div class="wrap help-grid">
+          <div data-reveal>
+            <h2 id="help-title" class="h2">Getting there, and staying</h2>
+            <ToranRule />
+            <p class="lede">Guest hospitality for this wedding is looked after by The Baraati Club.</p>
+            <div class="btn-row">
+              <a class="btn" href={whatsappLink(`Hello, I am a guest at the ${couple} wedding and need some help.`)} target="_blank" rel="noopener"><Icon name="whatsapp" />Message the help desk</a>
+            </div>
+          </div>
+          <ul class="help-list">
+            {invite.hospitality.map((h) => (
+              <li data-reveal><h3 class="help-title">{h.title}</h3><p>{h.text}</p></li>
+            ))}
+          </ul>
+        </div>
+      </section>}
+
+      <!-- Sign-off -->
+      <footer class="signoff">
+        <div class="wrap signoff-inner">
+          <p class="signoff-names">{invite.partnerA} <em>&amp;</em> {invite.partnerB}</p>
+          <button class="link-arrow share" type="button" data-share data-title={title}>Share this invitation <Icon name="arrow" /></button>
+          <p class="share-status" role="status" data-share-status></p>
+          <a class="credit" href="/" aria-label="Invitation designed by The Baraati Club">
+            <Image src={logo} alt="" width={72} height={72} />
+            <span>Invitation designed by<br /><strong>The Baraati Club</strong></span>
+          </a>
+          {invite.isSample && <p class="sample-note">Sample invitation. The names, venues and story are illustrative.</p>}
+        </div>
+      </footer>
+    </main>
+
+    <nav class="invite-bar" aria-label="Invitation">
+      <a href="#functions">Functions</a>
+      <a href="#rsvp" class="primary">Reply</a>
+      <button type="button" data-share data-title={title}>Share</button>
+    </nav>
+
+    <script>
+      import { gsap } from 'gsap';
+      import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+      const root = document.documentElement;
+      const motion = root.classList.contains('js-motion');
+      const gate = document.querySelector<HTMLElement>('[data-gate]');
+      const page = document.querySelector<HTMLElement>('[data-page]');
+      const bar = document.querySelector<HTMLElement>('.invite-bar');
+
+      // ---- Reveals: run once the envelope is opened ----
+      function startReveals() {
+        if (!motion) return;
+        gsap.registerPlugin(ScrollTrigger);
+        const ease = 'expo.out';
+        gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((el) => {
+          gsap.to(el, { opacity: 1, y: 0, duration: 1.1, ease, scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
+        });
+        gsap.utils.toArray<HTMLElement>('[data-reveal-mask]').forEach((el) => {
+          const img = el.querySelector('img');
+          const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
+          tl.to(el, { clipPath: 'inset(0% 0 0 0)', duration: 1.5, ease });
+          if (img) tl.fromTo(img, { scale: 1.12 }, { scale: 1, duration: 1.8, ease }, 0);
+        });
+        gsap.utils.toArray<SVGSVGElement>('[data-toran]').forEach((svg) => {
+          const path = svg.querySelector('path');
+          const beads = svg.querySelectorAll('circle');
+          if (!path) return;
+          gsap.set(path, { strokeDasharray: 1, strokeDashoffset: 1 });
+          gsap.set(beads, { opacity: 0, scale: 0.4, transformOrigin: 'center' });
+          gsap.timeline({ scrollTrigger: { trigger: svg, start: 'top 92%', once: true } })
+            .to(path, { strokeDashoffset: 0, duration: 1.2, ease: 'power2.inOut' })
+            .to(beads, { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(2)', stagger: 0.1 }, '-=0.5');
+        });
+      }
+
+      // ---- The envelope ----
+      if (gate && page) {
+        page.inert = true;
+        if (bar) bar.inert = true;
+        gate.querySelector('[data-open]')?.addEventListener('click', () => {
+          page.inert = false;
+          if (bar) bar.inert = false;
+          const done = () => {
+            root.classList.remove('gate-on');
+            document.getElementById('names')?.setAttribute('tabindex', '-1');
+            document.getElementById('names')?.focus({ preventScroll: true });
+          };
+          if (motion) {
+            root.classList.add('gate-leaving');
+            gsap.to(gate, { clipPath: 'inset(0 0 100% 0)', duration: 1.3, ease: 'expo.inOut', onComplete: done });
+            startReveals();
+          } else {
+            done();
+          }
+        });
+      }
+
+      // ---- Film: the YouTube player loads only when the guest presses play ----
+      document.querySelectorAll<HTMLButtonElement>('[data-film]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const frame = document.createElement('iframe');
+          frame.src = `https://www.youtube-nocookie.com/embed/${btn.dataset.film}?autoplay=1&rel=0&playsinline=1`;
+          frame.title = btn.getAttribute('aria-label') ?? 'Film';
+          frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+          frame.allowFullscreen = true;
+          frame.className = 'film-iframe';
+          btn.replaceWith(frame);
+        });
+      });
+
+      // ---- Countdown ----
+      const clock = document.querySelector<HTMLElement>('[data-countdown]');
+      if (clock) {
+        const target = new Date(clock.dataset.countdown!).getTime();
+        const units = Object.fromEntries(
+          [...clock.querySelectorAll<HTMLElement>('[data-unit]')].map((el) => [el.dataset.unit!, el]),
+        );
+        const pad = (n: number) => String(n).padStart(2, '0');
+        const tick = () => {
+          const left = Math.max(0, target - Date.now());
+          const s = Math.floor(left / 1000);
+          units.d.textContent = pad(Math.floor(s / 86400));
+          units.h.textContent = pad(Math.floor((s % 86400) / 3600));
+          units.m.textContent = pad(Math.floor((s % 3600) / 60));
+          units.s.textContent = pad(s % 60);
+          return left > 0;
+        };
+        clock.classList.add('is-live');
+        if (tick()) {
+          const id = setInterval(() => { if (!tick()) clearInterval(id); }, 1000);
+        }
+      }
+
+      // ---- RSVP → WhatsApp ----
+      const form = document.querySelector<HTMLFormElement>('[data-rsvp]');
+      if (form) {
+        const name = form.querySelector<HTMLInputElement>('#guest')!;
+        const err = form.querySelector<HTMLElement>('#guest-error')!;
+        const syncReply = () => {
+          const yes = (form.querySelector<HTMLInputElement>('input[name="reply"]:checked')?.value ?? 'yes') === 'yes';
+          form.querySelectorAll<HTMLElement>('[data-if-yes]').forEach((el) => (el.hidden = !yes));
+        };
+        form.addEventListener('change', syncReply);
+        syncReply();
+        name.addEventListener('input', () => { err.hidden = true; name.removeAttribute('aria-invalid'); });
+        form.addEventListener('submit', (ev) => {
+          ev.preventDefault();
+          if (!name.value.trim()) {
+            err.hidden = false;
+            name.setAttribute('aria-invalid', 'true');
+            name.focus();
+            return;
+          }
+          const data = new FormData(form);
+          const yes = data.get('reply') === 'yes';
+          const lines = [`RSVP for the ${form.dataset.couple} wedding`, `Name: ${name.value.trim()}`];
+          if (yes) {
+            const fns = data.getAll('functions').join(', ') || 'To be confirmed';
+            lines.push(`Joyfully accepts`, `Functions: ${fns}`, `Guests: ${data.get('count')}`);
+          } else {
+            lines.push('Regretfully declines');
+          }
+          const msg = String(data.get('msg') ?? '').trim();
+          if (msg) lines.push(`Note: ${msg}`);
+          window.open(`https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
+        });
+      }
+
+      // ---- Share ----
+      const status = document.querySelector<HTMLElement>('[data-share-status]');
+      document.querySelectorAll<HTMLElement>('[data-share]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const url = location.href.split('#')[0];
+          try {
+            if (navigator.share) {
+              await navigator.share({ title: btn.dataset.title, url });
+              return;
+            }
+            await navigator.clipboard.writeText(url);
+            if (status) status.textContent = 'Link copied. Paste it into WhatsApp to share.';
+          } catch {
+            /* the guest closed the share sheet */
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
+
+<style>
+  /* Envelope */
+  .gate { display: none; }
+  :global(.gate-on) .gate {
+    display: grid; place-items: center;
+    position: fixed; inset: 0; z-index: 60;
+    background: var(--maroon-deep); color: var(--on-maroon);
+    padding: 2rem var(--gutter);
+    clip-path: inset(0 0 0 0);
+    overflow-y: auto;
+  }
+  :global(.gate-on) body { overflow: hidden; }
+  :global(.gate-leaving) body { overflow: auto; }
+  .gate-inner { display: grid; justify-items: center; gap: 1.5rem; text-align: center; }
+  .invocation { font-family: 'Tiro Devanagari Hindi', var(--font-display); font-size: 1.05rem; color: var(--gold); letter-spacing: 0.04em; }
+  .invocation--light { color: var(--gold-text); }
+  .gate-frame { position: relative; width: min(15rem, 62vw); aspect-ratio: 3 / 4; outline: 1px solid var(--gold-soft); outline-offset: 0.6rem; margin-block: 0.75rem; }
+  .gate-names { font-family: var(--font-display); font-size: var(--step-4); line-height: 1.02; letter-spacing: -0.02em; }
+  .gate-names em, .signoff-names em, .amp {
+    font-family: 'Cormorant Garamond', var(--font-display); font-style: italic; font-weight: 500;
+  }
+  .gate-names em { color: var(--gold); }
+  .gate-date, .num { font-family: var(--font-body); font-variant-numeric: lining-nums tabular-nums; }
+  .gate-date { font-weight: 300; font-size: 1.15rem; letter-spacing: 0.3em; color: var(--on-maroon-soft); margin-bottom: 0.5rem; }
+
+  /* Opening */
+  .opening { padding-block: clamp(3.5rem, 8vw, 6.5rem); min-height: 100svh; display: grid; align-items: center; }
+  .opening-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: clamp(3rem, 7vw, 7rem); align-items: center; }
+  .opening-copy { display: grid; gap: 1.4rem; justify-items: start; }
+  .names { display: grid; font-size: clamp(3.2rem, 2rem + 6vw, 7rem); line-height: 0.98; letter-spacing: -0.025em; }
+  .names .amp { color: var(--gold-text); font-size: 0.7em; line-height: 1.1; padding-left: 0.15em; }
+  .opening-copy :global(.toran-rule) { margin-top: 0; }
+  .names:focus { outline: none; }
+  .hosts { display: grid; font-family: var(--font-display); font-size: var(--step-1); line-height: 1.4; }
+  .hosts-and { font-family: 'Cormorant Garamond', var(--font-display); font-style: italic; font-weight: 500; color: var(--gold-text); font-size: 1.05em; line-height: 1.3; }
+  .when { display: flex; gap: 0.75rem; align-items: center; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink); }
+  .when [aria-hidden] { color: var(--gold-text); }
+  .opening .btn-row { margin-top: 0.75rem; }
+  .opening-frame { position: relative; aspect-ratio: 3 / 4.2; width: 100%; max-width: 30rem; justify-self: end; }
+
+  /* Countdown */
+  .countdown { padding-block: clamp(3rem, 6vw, 4.5rem); }
+  .countdown-grid { display: grid; grid-template-columns: auto 1fr; gap: 2rem 4rem; align-items: center; }
+  .countdown h2 { color: var(--on-maroon); }
+  .clock { justify-self: end; }
+  .clock-units { display: none; }
+  .clock.is-live .clock-static { display: none; }
+  .clock.is-live .clock-units { display: grid; grid-template-columns: repeat(4, minmax(4.5rem, auto)); }
+  .clock-units li {
+    display: grid; justify-items: center; gap: 0.35rem; padding-inline: clamp(1rem, 3vw, 2.25rem);
+    font-size: 0.72rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--on-maroon-soft);
+  }
+  .clock-units li + li { border-left: 1px solid var(--line-on-maroon); }
+  .clock-units .num { font-size: clamp(2.2rem, 1.6rem + 2.4vw, 3.6rem); font-weight: 300; letter-spacing: 0.04em; color: var(--gold); line-height: 1; }
+  .clock-static { font-size: var(--step-1); color: var(--on-maroon-soft); }
+
+  /* Functions ledger */
+  .section-head { display: grid; gap: 1.25rem; max-width: 46rem; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+  .section-head :global(.toran-rule) { margin-top: 0; }
+  .ledger { border-top: 1px solid var(--line); }
+  .row {
+    display: grid; grid-template-columns: 7.5rem 6.5rem minmax(0, 1.1fr) minmax(0, 1.2fr) auto;
+    gap: clamp(1.25rem, 2.5vw, 2.5rem); align-items: start;
+    padding-block: clamp(1.75rem, 3vw, 2.5rem); border-bottom: 1px solid var(--line);
+  }
+  .row-frame { position: relative; aspect-ratio: 3 / 4; }
+  .row-frame .mood-tag { right: 0.35rem; bottom: 0.35rem; font-size: 0.58rem; padding: 0.12rem 0.4rem; }
+  .row-date { display: grid; justify-items: start; line-height: 1.1; }
+  .row-date .day { font-size: 3rem; font-weight: 300; color: var(--gold-text); line-height: 1; }
+  .row-date .mon, .row-date .dow { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; }
+  .row-date .mon { margin-top: 0.5rem; }
+  .row-date .dow { color: var(--ink-soft); font-weight: 380; letter-spacing: 0.08em; }
+  .row-body { display: grid; gap: 0.35rem; }
+  .row-name { font-size: var(--step-2); }
+  .row-hi { font-family: 'Tiro Devanagari Hindi', var(--font-display); color: var(--gold-text); font-size: 1.05rem; }
+  .row-note { color: var(--ink-soft); font-size: var(--step--1); margin-top: 0.5rem; max-width: 30em; }
+  .row-facts { display: grid; gap: 0.85rem; margin: 0; }
+  .row-facts div { display: grid; grid-template-columns: 4.25rem 1fr; gap: 1rem; }
+  .row-facts dt { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-soft); padding-top: 0.2rem; }
+  .row-facts dd { margin: 0; font-size: var(--step--1); line-height: 1.5; }
+  .row-actions { display: grid; gap: 0.75rem; justify-items: start; }
+  .row-actions .link-arrow { font-size: 0.74rem; white-space: nowrap; }
+
+  /* Story */
+  .story-grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(3rem, 7vw, 7rem); align-items: center; }
+  .story-frame { position: relative; aspect-ratio: 3 / 4; max-width: 26rem; }
+  .story-copy { display: grid; gap: 1.4rem; }
+  .story-copy :global(.toran-rule) { margin-top: 0; }
+  .sign { font-family: 'Cormorant Garamond', var(--font-display); font-style: italic; font-weight: 500; font-size: 1.6rem; color: var(--gold-text); }
+
+  /* Film */
+  .film-frame { margin: 0; }
+  .film-play { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 0; background: var(--maroon-deep); overflow: hidden; cursor: pointer; }
+  .film-play.is-placeholder { cursor: default; }
+  .film-play :global(img) { width: 100%; height: 100%; object-fit: cover; opacity: 0.82; transition: opacity 0.6s var(--ease-out), transform 1.2s var(--ease-out); }
+  button.film-play:hover :global(img) { opacity: 0.7; transform: scale(1.02); }
+  .film-icon { position: absolute; inset: 0; margin: auto; width: 5.5rem; height: 5.5rem; display: grid; place-items: center; border: 1px solid var(--on-maroon); border-radius: 50%; color: var(--on-maroon); background: rgba(53, 9, 20, 0.55); backdrop-filter: blur(4px); transition: background-color 0.4s var(--ease-out), color 0.4s var(--ease-out), border-color 0.4s var(--ease-out); }
+  .film-icon svg { width: 1.6rem; height: 1.6rem; margin-left: 0.2rem; }
+  button.film-play:hover .film-icon { background: var(--gold); border-color: var(--gold); color: var(--maroon-deep); }
+  :global(.film-iframe) { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: #000; }
+  .film-caption { margin-top: 1rem; font-size: var(--step--1); color: var(--ink-soft); }
+
+  /* Gallery */
+  .gallery-grid { display: grid; grid-template-columns: 1.15fr 1fr 1fr; grid-template-rows: auto auto; gap: clamp(0.75rem, 1.5vw, 1.25rem); }
+  .g-lead { grid-row: span 2; position: relative; aspect-ratio: 3 / 4.4; }
+  .g-item { position: relative; aspect-ratio: 1; overflow: hidden; background: var(--porcelain-2); }
+  .g-item :global(img), .g-lead :global(img) { width: 100%; height: 100%; object-fit: cover; }
+
+  /* RSVP */
+  .rsvp-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(3rem, 7vw, 7rem); align-items: start; }
+  .rsvp-head { display: grid; gap: 1.25rem; position: sticky; top: 3rem; }
+  .rsvp-head :global(.toran-rule) { margin-top: 0; }
+  .hint { font-size: 0.92rem; color: var(--ink-soft); }
+  .form { display: grid; gap: 2rem; }
+  .field { display: grid; gap: 0.55rem; align-content: start; }
+  .field[hidden] { display: none; }
+  .field > label, .label { font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; color: var(--ink); }
+  .opt { text-transform: none; letter-spacing: 0; font-weight: 380; color: var(--ink-soft); }
+  input[type='text'], select, textarea {
+    width: 100%; font: inherit; font-size: 1.05rem; color: var(--ink);
+    background: #fff; border: 1px solid rgba(35, 26, 23, 0.28); border-radius: 0;
+    padding: 0.85rem 1rem; min-height: 3.25rem;
+    transition: border-color 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
+  }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--maroon); box-shadow: 0 0 0 3px rgba(200, 150, 62, 0.35); }
+  [aria-invalid='true'] { border-color: #a3242f !important; }
+  .error { font-size: 0.9rem; color: #a3242f; }
+  textarea { resize: vertical; min-height: 6rem; }
+  select { appearance: none; max-width: 10rem; background-image: linear-gradient(45deg, transparent 50%, var(--maroon) 50%), linear-gradient(135deg, var(--maroon) 50%, transparent 50%); background-position: calc(100% - 1.25rem) 55%, calc(100% - 0.9rem) 55%; background-size: 0.35rem 0.35rem; background-repeat: no-repeat; padding-right: 2.5rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .chip { position: relative; cursor: pointer; }
+  .chip input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .chip span { display: inline-flex; align-items: center; min-height: 2.9rem; padding: 0.6rem 1.15rem; border: 1px solid rgba(35, 26, 23, 0.28); background: #fff; font-size: 0.98rem; transition: all 0.3s var(--ease-out); }
+  .chip:hover span { border-color: var(--maroon); }
+  .chip input:checked + span { background: var(--maroon); border-color: var(--maroon); color: var(--on-maroon); }
+  .chip input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .submit { justify-self: start; }
+
+  /* Hospitality */
+  .help-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(3rem, 7vw, 7rem); align-items: start; }
+  .help-grid > div { display: grid; gap: 1.25rem; justify-items: start; }
+  .help-grid :global(.toran-rule) { margin-top: 0; }
+  .help .h2 { color: var(--on-maroon); }
+  .help .btn-row { margin-top: 0.75rem; }
+  .help-list { border-top: 1px solid var(--line-on-maroon); }
+  .help-list li { display: grid; grid-template-columns: 9rem 1fr; gap: 1.5rem; padding-block: 1.5rem; border-bottom: 1px solid var(--line-on-maroon); }
+  .help-title { font-size: var(--step-1); color: var(--on-maroon); }
+  .help-list p { color: var(--on-maroon-soft); }
+
+  /* Sign-off */
+  .signoff { padding-block: clamp(4rem, 8vw, 6rem) clamp(5rem, 8vw, 6rem); text-align: center; }
+  .signoff-inner { display: grid; justify-items: center; gap: 1.5rem; }
+  .signoff-names { font-family: var(--font-display); font-size: var(--step-3); }
+  .signoff-names em { color: var(--gold-text); }
+  .share { background: none; border-width: 0 0 1px; cursor: pointer; font-family: var(--font-body); }
+  .share-status { min-height: 1.5em; font-size: 0.92rem; color: var(--ink-soft); }
+  .credit { display: grid; grid-template-columns: auto auto; gap: 1rem; align-items: center; text-align: left; text-decoration: none; color: var(--ink-soft); font-size: 0.85rem; line-height: 1.45; padding-top: 2rem; border-top: 1px solid var(--line); margin-top: 1rem; }
+  .credit img { width: 3.25rem; height: 3.25rem; }
+  .credit strong { font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--maroon); font-size: 0.78rem; }
+  .sample-note { font-size: 0.8rem; color: var(--ink-soft); }
+
+  /* Mobile action bar */
+  .invite-bar { display: none; }
+
+  @media (max-width: 1080px) {
+    .row { grid-template-columns: 6rem 5rem minmax(0, 1fr) minmax(0, 1fr); }
+    .row-actions { grid-column: 3 / -1; display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; }
+  }
+  @media (max-width: 900px) {
+    .opening { min-height: 0; }
+    .opening-grid, .story-grid, .rsvp-grid, .help-grid { grid-template-columns: 1fr; }
+    .opening-frame { justify-self: start; max-width: 22rem; }
+    .rsvp-head { position: static; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; }
+    .g-lead { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 4 / 5; max-width: 26rem; }
+    .countdown-grid { grid-template-columns: 1fr; }
+    .clock { justify-self: start; }
+    .row { grid-template-columns: 5.5rem minmax(0, 1fr); }
+    .row-frame { grid-row: span 2; }
+    .row-date { display: flex; align-items: baseline; gap: 0.6rem; }
+    .row-date .day { font-size: 2.25rem; }
+    .row-date .mon { margin-top: 0; }
+    .row-facts, .row-actions { grid-column: 1 / -1; }
+    .row-body { grid-column: 2; }
+  }
+  @media (max-width: 560px) {
+    .clock.is-live .clock-units { grid-template-columns: repeat(4, 1fr); }
+    .clock-units li { padding-inline: 0.5rem; font-size: 0.62rem; letter-spacing: 0.12em; }
+    .help-list li { grid-template-columns: 1fr; gap: 0.4rem; }
+    .row-facts div { grid-template-columns: 4rem 1fr; }
+    .signoff { padding-bottom: 7rem; }
+    .invite-bar {
+      display: grid; grid-template-columns: 1fr 1.2fr 1fr;
+      position: fixed; inset: auto 0 0 0; z-index: 40;
+      background: var(--maroon-deep); border-top: 1px solid var(--line-on-maroon);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .invite-bar a, .invite-bar button {
+      display: flex; align-items: center; justify-content: center; min-height: 3.6rem;
+      color: var(--on-maroon); text-decoration: none; background: none; border: 0; cursor: pointer;
+      font-family: var(--font-body); font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 500;
+    }
+    .invite-bar > * + * { border-left: 1px solid var(--line-on-maroon); }
+    .invite-bar .primary { background: var(--gold); color: var(--maroon-deep); border: 0; }
+  }
+</style>
