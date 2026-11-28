@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-23T00:00:00Z",
+  "title": "Design System: The Baraati Club",
+  "extensions": {
+    "colorMeta": {
+      "porcelain": { "role": "neutral", "displayName": "Porcelain", "canonical": "#faf9f7", "tonalRamp": ["#2b2926", "#4a4744", "#6b6865", "#8f8c88", "#b3b0ab", "#d6d3ce", "#ece9e4", "#faf9f7"] },
+      "porcelain-2": { "role": "neutral", "displayName": "Porcelain Tint", "canonical": "#f3efea", "tonalRamp": ["#2c2723", "#4b4540", "#6d6660", "#918983", "#b6aea7", "#d8d1ca", "#ebe6e0", "#f3efea"] },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#231a17", "tonalRamp": ["#231a17", "#3d322e", "#5c4d47", "#7d6f69", "#a0938e", "#c3b9b4", "#e2dbd8", "#f6f2f0"] },
+      "ink-soft": { "role": "neutral", "displayName": "Soft Ink", "canonical": "#5c4d47", "tonalRamp": ["#231a17", "#3d322e", "#5c4d47", "#7d6f69", "#a0938e", "#c3b9b4", "#e2dbd8", "#f6f2f0"] },
+      "maroon": { "role": "primary", "displayName": "Kumkum Maroon", "canonical": "#4a0e1c", "tonalRamp": ["#21050b", "#350914", "#4a0e1c", "#6e2232", "#93424f", "#b97680", "#dbb0b6", "#f4e6e8"] },
+      "maroon-deep": { "role": "primary", "displayName": "Deep Kumkum", "canonical": "#350914", "tonalRamp": ["#21050b", "#350914", "#4a0e1c", "#6e2232", "#93424f", "#b97680", "#dbb0b6", "#f4e6e8"] },
+      "on-maroon": { "role": "neutral", "displayName": "On-Maroon Cream", "canonical": "#f3e9dc", "tonalRamp": ["#3a2f22", "#5a4c3c", "#7c6c5a", "#9f8f7c", "#c2b3a0", "#d9c3b8", "#ebe0d2", "#f3e9dc"] },
+      "on-maroon-soft": { "role": "neutral", "displayName": "On-Maroon Soft", "canonical": "#d9c3b8", "tonalRamp": ["#3a2a23", "#5a463d", "#7b655b", "#9d877d", "#bca69b", "#d9c3b8", "#eadcd5", "#f7f0ec"] },
+      "gold": { "role": "secondary", "displayName": "Antique Marigold Gold", "canonical": "#c8963e", "tonalRamp": ["#3a2a0e", "#5e4416", "#8a6420", "#ad7f2e", "#c8963e", "#d6a64f", "#e8cc94", "#f7eedb"] },
+      "gold-hover": { "role": "secondary", "displayName": "Gold Hover", "canonical": "#d6a64f", "tonalRamp": ["#3a2a0e", "#5e4416", "#8a6420", "#ad7f2e", "#c8963e", "#d6a64f", "#e8cc94", "#f7eedb"] },
+      "gold-text": { "role": "secondary", "displayName": "Gold Ink", "canonical": "#8a6420", "tonalRamp": ["#3a2a0e", "#5e4416", "#8a6420", "#ad7f2e", "#c8963e", "#d6a64f", "#e8cc94", "#f7eedb"] },
+      "gold-soft": { "role": "secondary", "displayName": "Gold Thread", "canonical": "rgba(200, 150, 62, 0.45)" },
+      "line": { "role": "neutral", "displayName": "Hairline", "canonical": "rgba(35, 26, 23, 0.14)" },
+      "line-on-maroon": { "role": "neutral", "displayName": "Hairline on Maroon", "canonical": "rgba(243, 233, 220, 0.18)" },
+      "field": { "role": "neutral", "displayName": "Field White", "canonical": "#ffffff" },
+      "error": { "role": "error", "displayName": "Error Vermilion", "canonical": "#a3242f", "tonalRamp": ["#2e080c", "#561016", "#7d1a22", "#a3242f", "#c4545d", "#dc8c92", "#eec4c7", "#faeced"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero headline and page titles. Marcellus 400, left-aligned, balanced wrap." },
+      "headline": { "displayName": "Headline", "purpose": "Section headings and function names in the functions index." },
+      "title": { "displayName": "Title", "purpose": "Service and offering names." },
+      "title-sm": { "displayName": "Title Small", "purpose": "Process steps, promises and area column heads." },
+      "lede": { "displayName": "Lede", "purpose": "The paragraph after a heading; ink-soft, max 38em." },
+      "body": { "displayName": "Body", "purpose": "Running text; prose capped at 68ch." },
+      "body-sm": { "displayName": "Body Small", "purpose": "Summaries, list items and notes." },
+      "label": { "displayName": "Label", "purpose": "Tracked uppercase Jost for buttons, nav, arrow links, breadcrumbs, form labels and the mobile bar. Never as an eyebrow above a heading." },
+      "numeral": { "displayName": "Numeral", "purpose": "All numbers: Jost lining and tabular figures. Marcellus never sets digits." }
+    },
+    "shadows": [
+      { "name": "focus-halo", "value": "0 0 0 3px rgba(200, 150, 62, 0.35)", "purpose": "Form fields on focus only, paired with a maroon border. No elevation shadows exist." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "All CSS transitions; GSAP uses expo.out to match." },
+      { "name": "state-transition", "value": "0.3s", "purpose": "Button, link and field colour changes." },
+      { "name": "row-hairline", "value": "0.7s", "purpose": "Gold hairline drawing across a functions-index row on hover or focus." },
+      { "name": "frame-crossfade", "value": "0.9s opacity, 1.6s scale 1.04 to 1", "purpose": "Functions-index arch frame image swap." },
+      { "name": "hero-entrance", "value": "1.4s, stagger 0.14s, rise 18px", "purpose": "One slow fade-and-rise of the hero copy." },
+      { "name": "reveal", "value": "1.1s, rise 18px, once at 88% viewport", "purpose": "Content entering on scroll." },
+      { "name": "mask-reveal", "value": "1.5s clip-path inset(100% 0 0 0) to inset(0), image scale 1.12 to 1", "purpose": "Images opening upward through their frame." },
+      { "name": "toran-draw", "value": "1.2s power2.inOut, beads back.out(2) stagger 0.1s", "purpose": "The toran thread draws once on scroll." },
+      { "name": "reduced-motion", "value": "static", "purpose": "Under prefers-reduced-motion nothing animates; content is visible by default." }
+    ],
+    "breakpoints": [
+      { "name": "mobile-bar", "value": "560px" },
+      { "name": "single-column-lists", "value": "640px" },
+      { "name": "stack", "value": "900px" },
+      { "name": "nav-collapse", "value": "1080px" },
+      { "name": "container", "value": "1320px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Gold-filled square slab for the main call to action on every page.",
+      "html": "<a class=\"ds-btn ds-btn-primary\" href=\"#\">Plan your wedding <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M4 12h16M14 6l6 6-6 6\"/></svg></a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.65rem; min-height: 3.25rem; padding: 0.9rem 1.75rem; border: 1px solid; border-radius: 0; font-family: 'Jost Variable', Jost, system-ui, sans-serif; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background-color 0.3s cubic-bezier(0.16,1,0.3,1), color 0.3s cubic-bezier(0.16,1,0.3,1), border-color 0.3s cubic-bezier(0.16,1,0.3,1), transform 0.2s cubic-bezier(0.16,1,0.3,1); } .ds-btn svg { width: 1.05em; height: 1.05em; } .ds-btn:active { transform: translateY(1px); } .ds-btn:focus-visible { outline: 2px solid #c8963e; outline-offset: 3px; } .ds-btn-primary { background: #c8963e; border-color: #c8963e; color: #350914; } .ds-btn-primary:hover { background: #d6a64f; border-color: #d6a64f; }"
+    },
+    {
+      "name": "Maroon Button",
+      "kind": "button",
+      "refersTo": "button-maroon",
+      "description": "Maroon square slab for calls to action where gold would compete.",
+      "html": "<a class=\"ds-btn-maroon\" href=\"#\">Send enquiry</a>",
+      "css": ".ds-btn-maroon { display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: 0.9rem 1.75rem; background: #4a0e1c; color: #f3e9dc; border: 1px solid #4a0e1c; border-radius: 0; font-family: 'Jost Variable', Jost, system-ui, sans-serif; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none; transition: background-color 0.3s cubic-bezier(0.16,1,0.3,1), border-color 0.3s cubic-bezier(0.16,1,0.3,1); } .ds-btn-maroon:hover { background: #350914; border-color: #350914; } .ds-btn-maroon:active { transform: translateY(1px); } .ds-btn-maroon:focus-visible { outline: 2px solid #c8963e; outline-offset: 3px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Outlined secondary action beside a gold button, shown here on maroon.",
+      "html": "<div class=\"ds-ghost-ground\"><a class=\"ds-btn-ghost\" href=\"#\">WhatsApp us</a></div>",
+      "css": ".ds-ghost-ground { background: #4a0e1c; padding: 2rem; } .ds-btn-ghost { display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: 0.9rem 1.75rem; background: transparent; color: #f3e9dc; border: 1px solid currentColor; border-radius: 0; font-family: 'Jost Variable', Jost, system-ui, sans-serif; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none; transition: color 0.3s cubic-bezier(0.16,1,0.3,1), border-color 0.3s cubic-bezier(0.16,1,0.3,1); } .ds-btn-ghost:hover { color: #c8963e; border-color: #c8963e; } .ds-btn-ghost:focus-visible { outline: 2px solid #c8963e; outline-offset: 3px; }"
+    },
+    {
+      "name": "Arrow Link",
+      "kind": "custom",
+      "refersTo": "link-arrow",
+      "description": "Tracked uppercase gold-ink link over a gold thread; the arrow eases away on hover.",
+      "html": "<a class=\"ds-link-arrow\" href=\"#\">How we work <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M4 12h16M14 6l6 6-6 6\"/></svg></a>",
+      "css": ".ds-link-arrow { display: inline-flex; align-items: center; gap: 0.6rem; font-family: 'Jost Variable', Jost, system-ui, sans-serif; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none; color: #8a6420; padding-block: 0.4rem; border-bottom: 1px solid rgba(200,150,62,0.45); transition: gap 0.3s cubic-bezier(0.16,1,0.3,1), border-color 0.3s cubic-bezier(0.16,1,0.3,1); } .ds-link-arrow svg { width: 1.1em; height: 1.1em; } .ds-link-arrow:hover { gap: 0.95rem; border-color: #c8963e; } .ds-link-arrow:focus-visible { outline: 2px solid #c8963e; outline-offset: 3px; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Square paper-white field with an uppercase label; maroon border and gold halo on focus.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Wedding date</span><input class=\"ds-input\" type=\"text\" placeholder=\"e.g. February 2027\"></label>",
+      "css": ".ds-field { display: grid; gap: 0.55rem; font-family: 'Jost Variable', Jost, system-ui, sans-serif; } .ds-field-label { font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; color: #231a17; } .ds-input { font: inherit; font-size: 1.05rem; color: #231a17; background: #fff; border: 1px solid rgba(35,26,23,0.28); border-radius: 0; padding: 0.85rem 1rem; min-height: 3.25rem; transition: border-color 0.3s cubic-bezier(0.16,1,0.3,1), box-shadow 0.3s cubic-bezier(0.16,1,0.3,1); } .ds-input::placeholder { color: #7d6f69; } .ds-input:focus { outline: none; border-color: #4a0e1c; box-shadow: 0 0 0 3px rgba(200,150,62,0.35); } .ds-input[aria-invalid='true'] { border-color: #a3242f; }"
+    },
+    {
+      "name": "Choice Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Square multi-select chip for functions and plan type; fills maroon when selected.",
+      "html": "<div class=\"ds-chips\"><label class=\"ds-chip\"><input type=\"checkbox\" checked><span>Haldi</span></label><label class=\"ds-chip\"><input type=\"checkbox\"><span>Sangeet</span></label></div>",
+      "css": ".ds-chips { display: flex; flex-wrap: wrap; gap: 0.6rem; font-family: 'Jost Variable', Jost, system-ui, sans-serif; } .ds-chip { position: relative; cursor: pointer; } .ds-chip input { position: absolute; opacity: 0; inset: 0; cursor: pointer; } .ds-chip span { display: inline-flex; align-items: center; min-height: 2.9rem; padding: 0.6rem 1.15rem; border: 1px solid rgba(35,26,23,0.28); background: #fff; color: #231a17; font-size: 0.98rem; transition: all 0.3s cubic-bezier(0.16,1,0.3,1); } .ds-chip:hover span { border-color: #4a0e1c; } .ds-chip input:checked + span { background: #4a0e1c; border-color: #4a0e1c; color: #f3e9dc; } .ds-chip input:focus-visible + span { outline: 2px solid #c8963e; outline-offset: 2px; }"
+    },
+    {
+      "name": "Header Navigation",
+      "kind": "nav",
+      "refersTo": "nav",
+      "description": "Translucent porcelain header with tracked uppercase links; gold underline on hover and current page.",
+      "html": "<header class=\"ds-nav\"><span class=\"ds-nav-brand\">The Baraati Club</span><nav><a href=\"#\" aria-current=\"page\">Services</a><a href=\"#\">How we work</a><a href=\"#\">About</a><a href=\"#\">FAQ</a></nav></header>",
+      "css": ".ds-nav { display: flex; align-items: center; gap: 2rem; min-height: 5rem; padding-inline: 2rem; background: rgba(250,249,247,0.96); color: #231a17; border-bottom: 1px solid rgba(35,26,23,0.14); backdrop-filter: saturate(1.2) blur(10px); font-family: 'Jost Variable', Jost, system-ui, sans-serif; } .ds-nav-brand { font-family: Marcellus, 'Times New Roman', serif; font-size: 1.3rem; letter-spacing: 0.02em; } .ds-nav nav { margin-left: auto; display: flex; gap: 2.25rem; } .ds-nav a { font-size: 0.8rem; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 450; color: inherit; text-decoration: none; padding-block: 0.5rem; border-bottom: 1px solid transparent; transition: border-color 0.3s cubic-bezier(0.16,1,0.3,1); } .ds-nav a:hover, .ds-nav a[aria-current='page'] { border-color: #c8963e; } .ds-nav a:focus-visible { outline: 2px solid #c8963e; outline-offset: 3px; }"
+    },
+    {
+      "name": "Functions Index Row",
+      "kind": "custom",
+      "refersTo": "functions-index",
+      "description": "Ruled ceremony row; hover draws a gold hairline, turns the name maroon and nudges the arrow.",
+      "html": "<ul class=\"ds-findex\"><li><a class=\"ds-row\" href=\"#\"><span class=\"ds-row-name\"><span class=\"ds-name\">Haldi</span><span class=\"ds-dev\">हल्दी</span></span><span class=\"ds-when\">Morning before</span><svg class=\"ds-arrow\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M4 12h16M14 6l6 6-6 6\"/></svg></a></li><li><a class=\"ds-row\" href=\"#\"><span class=\"ds-row-name\"><span class=\"ds-name\">Sangeet</span><span class=\"ds-dev\">संगीत</span></span><span class=\"ds-when\">Evening</span><svg class=\"ds-arrow\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M4 12h16M14 6l6 6-6 6\"/></svg></a></li></ul>",
+      "css": ".ds-findex { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(35,26,23,0.14); font-family: 'Jost Variable', Jost, system-ui, sans-serif; } .ds-findex li { border-bottom: 1px solid rgba(35,26,23,0.14); } .ds-row { position: relative; display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 1.5rem; padding-block: 1.6rem; color: #231a17; text-decoration: none; } .ds-row::before { content: ''; position: absolute; left: 0; bottom: -1px; height: 1px; width: 100%; background: #c8963e; transform: scaleX(0); transform-origin: left; transition: transform 0.7s cubic-bezier(0.16,1,0.3,1); } .ds-row:hover::before, .ds-row:focus-visible::before { transform: scaleX(1); } .ds-row-name { display: grid; gap: 0.15rem; } .ds-name { font-family: Marcellus, 'Times New Roman', serif; font-size: 2.4rem; line-height: 1.05; transition: color 0.4s cubic-bezier(0.16,1,0.3,1); } .ds-row:hover .ds-name { color: #4a0e1c; } .ds-dev { font-size: 0.95rem; color: #8a6420; } .ds-when { font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; color: #5c4d47; } .ds-arrow { width: 1.4rem; height: 1.4rem; color: #8a6420; transition: transform 0.5s cubic-bezier(0.16,1,0.3,1); } .ds-row:hover .ds-arrow, .ds-row:focus-visible .ds-arrow { transform: translateX(6px); }"
+    },
+    {
+      "name": "Arch Frame with Mood Tag",
+      "kind": "custom",
+      "refersTo": "arch",
+      "description": "Arch-topped photo frame echoing the logo's scalloped border; stock imagery always carries the Mood tag.",
+      "html": "<figure class=\"ds-arch\"><div class=\"ds-arch-img\"></div><span class=\"ds-mood\">Mood</span></figure>",
+      "css": ".ds-arch { position: relative; margin: 0; width: 14rem; aspect-ratio: 4 / 5; border-radius: 999px 999px 0 0; overflow: hidden; background: #f3efea; } .ds-arch-img { position: absolute; inset: 0; background: linear-gradient(160deg, #c8963e 0%, #6e2232 60%, #350914 100%); } .ds-mood { position: absolute; right: 0.75rem; bottom: 0.75rem; font-family: 'Jost Variable', Jost, system-ui, sans-serif; font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.86); background: rgba(35,26,23,0.45); padding: 0.2rem 0.55rem; }"
+    },
+    {
+      "name": "Toran Rule",
+      "kind": "custom",
+      "refersTo": "toran-rule",
+      "description": "The brand's one ornament: a sagging gold hairline with three marigold beads, drawn under section headings.",
+      "html": "<div class=\"ds-toran-wrap\"><h2 class=\"ds-toran-h\">Every function, one crew</h2><svg class=\"ds-toran\" viewBox=\"0 0 220 14\" aria-hidden=\"true\"><path d=\"M1 2 Q110 14 219 2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"55\" cy=\"7.2\" r=\"2.4\" fill=\"currentColor\"/><circle cx=\"110\" cy=\"8.4\" r=\"3\" fill=\"currentColor\"/><circle cx=\"165\" cy=\"7.2\" r=\"2.4\" fill=\"currentColor\"/></svg></div>",
+      "css": ".ds-toran-wrap { background: #faf9f7; padding: 2rem; } .ds-toran-h { margin: 0; font-family: Marcellus, 'Times New Roman', serif; font-weight: 400; font-size: 2.4rem; line-height: 1.08; letter-spacing: -0.01em; color: #231a17; } .ds-toran { display: block; width: min(220px, 60%); height: 14px; color: #c8963e; margin-top: 1.5rem; overflow: visible; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Concierge's Ledger",
+    "overview": "The site behaves like a hotel concierge rather than a party flyer: calm, generous and unhurried, with every function of the wedding week set down in writing. Porcelain carries most of every page; kumkum maroon arrives in full-bleed bands, the footer, the mobile menu and the enquiry aside; antique gold is spent sparingly on hairlines, numerals, button fills and the single toran ornament. The craft benchmarks are The Wedding Design Co. and the Taj/Oberoi hotel sites.\n\nTwo typefaces do all the work. Marcellus, an inscriptional serif, sets every heading at regular weight. Jost sets body, UI, tracked uppercase labels and every numeral. Structure comes from 1px hairlines and generous section padding, not from cards or shadows. The one curve in the world is the arch, a frame that echoes the scalloped border of the logo. Everything else is square.\n\nMotion is slow and authored. Content rises once on entry, images open upward through their frames, and the toran thread draws itself once. Under reduced motion the whole site is static and fully visible. All stock photography is labelled \"Mood\", because the agency is new and never presents borrowed images as its own work.",
+    "keyCharacteristics": [
+      "60/30/10 discipline: porcelain ground, maroon bands, gold accent.",
+      "Marcellus for headings, Jost for everything else, including all numerals.",
+      "Square-cornered controls; the arch is the only shaped silhouette.",
+      "Hairline rules instead of boxes; flat, with no elevation shadows.",
+      "One ornament: the gold toran hairline with three marigold beads.",
+      "Stock imagery always carries a \"Mood\" tag.",
+      "Slow, one-time reveals; static under reduced motion."
+    ],
+    "rules": [
+      { "name": "The 60/30/10 Rule", "body": "Porcelain dominates, maroon arrives in whole bands rather than as decoration, and gold stays at or under about 10% of any screen. Gold is never a section background, except the slim pre-launch notice strip.", "section": "colors" },
+      { "name": "The Gold Ink Rule", "body": "Gold (#c8963e) is a fill, a hairline or text on maroon. Gold text on porcelain always uses gold-text.", "section": "colors" },
+      { "name": "The Lining Figures Rule", "body": "Every numeral is set in Jost with `font-variant-numeric: lining-nums tabular-nums`. Marcellus's old-style digits were rejected; Marcellus never sets numbers.", "section": "typography" },
+      { "name": "The One Weight Rule", "body": "Marcellus is used at 400 only. Hierarchy comes from size, not from weight or colour.", "section": "typography" },
+      { "name": "The Heading Stands Alone Rule", "body": "A heading is never preceded by a small uppercase label. Breadcrumbs on inner pages are navigation, sit at the top of the page head with clear space, and are not eyebrows.", "section": "typography" },
+      { "name": "The Flat Ledger Rule", "body": "Surfaces never cast shadows. Separation is a 1px hairline or a change of band colour.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep porcelain at about 60%, maroon in whole bands at about 30%, and gold at 10% or less of any screen.",
+      "Do use gold-text (#8a6420) for any gold text, icon or numeral on porcelain.",
+      "Do set every numeral in Jost with lining and tabular figures.",
+      "Do keep buttons, fields, chips and panels square (0px).",
+      "Do crop feature photography in the arch frame, and label every stock image \"Mood\".",
+      "Do separate content with 1px hairlines and band colour, not cards and shadows.",
+      "Do use the toran rule as the single ornament, drawn under section headings.",
+      "Do make every reveal one-time and slow, and render everything statically under reduced motion."
+    ],
+    "donts": [
+      "Don't put a small uppercase eyebrow or kicker label above a heading.",
+      "Don't set numbers in Marcellus; its old-style digits were rejected.",
+      "Don't use gold #c8963e as text on porcelain or porcelain tint.",
+      "Don't add drop shadows or rounded corners to controls or containers.",
+      "Don't introduce a second ornament, extra accent hues, or multicolour fills beyond porcelain, maroon and gold.",
+      "Don't present stock or borrowed imagery without its Mood tag, or as the agency's own work.",
+      "Don't add looping, bouncing or carousel motion."
+    ]
+  }
+}

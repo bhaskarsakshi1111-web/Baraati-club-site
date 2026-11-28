@@ -1,0 +1,14 @@
+---
+/** A hairline toran: a gently sagging gold thread with three marigold beads. Drawn once on scroll. */
+interface Props { class?: string; center?: boolean }
+const { class: cls, center } = Astro.props;
+---
+<svg class:list={['toran-rule', cls, { 'toran-rule--center': center }]} viewBox="0 0 220 14" aria-hidden="true" data-toran>
+  <path d="M1 2 Q110 14 219 2" fill="none" stroke="currentColor" stroke-width="1" pathLength="1" />
+  <circle cx="55" cy="7.2" r="2.4" fill="currentColor" />
+  <circle cx="110" cy="8.4" r="3" fill="currentColor" />
+  <circle cx="165" cy="7.2" r="2.4" fill="currentColor" />
+</svg>
+<style>
+  .toran-rule--center { margin-inline: auto; }
+</style>

@@ -1,0 +1,81 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import FunctionsIndex from '../components/FunctionsIndex.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { services, offerings } from '../data/site';
+---
+<Base title="Wedding Planning Services in Mumbai" description="Full and partial wedding planning in Mumbai and Navi Mumbai: every ceremony, décor, venues and vendors, guest hospitality, baraat and on-ground coordination.">
+  <PageHead
+    title='Every ritual, every <em class="hl" data-hi="बारीकी"><span class="hl-en">detail</span></em>.'
+    lede="End-to-end planning or single functions — choose what you need, we handle the rest."
+    crumbs={[{ href: '/services/', label: 'Services' }]}
+  />
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="h2 block-title" data-reveal>Every ceremony</h2>
+      <FunctionsIndex />
+    </div>
+  </section>
+
+  <section class="section section--maroon">
+    <div class="wrap">
+      <h2 class="h2 block-title" data-reveal>Beyond the ceremonies</h2>
+      <ul class="svc">
+        {services.map((s) => (
+          <li data-reveal><h3>{s.title}</h3><p>{s.text}</p></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="h2 block-title" data-reveal>Choose your celebration</h2>
+      <div class="plans">
+        {offerings.map((o) => (
+          <article class="plan" data-reveal>
+            <div>
+              <h3>{o.title}</h3>
+              <p>{o.for}</p>
+            </div>
+            <ul>{o.includes.map((x) => <li><Icon name="check" class="tick" />{x}</li>)}</ul>
+            <a class="link-arrow" href={`/enquire/?plan=${encodeURIComponent(o.title)}`}>Enquire <Icon name="arrow" /></a>
+          </article>
+        ))}
+      </div>
+      <p class="note">Every wedding is quoted personally — packages are a starting point, never a limit.</p>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .block-title { margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+  .svc { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line-on-maroon); }
+  .svc li { padding: 2.2rem 2rem 2.4rem 0; border-bottom: 1px solid var(--line-on-maroon); }
+  .svc li:not(:nth-child(3n + 1)) { padding-left: 2rem; border-left: 1px solid var(--line-on-maroon); }
+  .svc h3 { font-size: var(--step-2); margin-bottom: 0.7rem; }
+  .svc p { color: var(--on-maroon-soft); font-size: var(--step--1); max-width: 30em; }
+  .plans { border-top: 1px solid var(--maroon); }
+  .plan { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) auto; gap: 2rem 4rem; align-items: start; padding-block: 2.5rem; border-bottom: 1px solid var(--line); }
+  .plan h3 { font-size: var(--step-2); margin-bottom: 0.6rem; }
+  .plan p { color: var(--ink-soft); max-width: 32em; }
+  .plan ul { display: grid; gap: 0.6rem; }
+  .plan li { display: grid; grid-template-columns: auto 1fr; gap: 0.75rem; font-size: var(--step--1); }
+  .tick { width: 1.1rem; height: 1.1rem; color: var(--gold-text); margin-top: 0.2rem; }
+  .note { margin-top: 2rem; font-size: var(--step--1); color: var(--ink-soft); }
+  @media (max-width: 960px) {
+    .svc { grid-template-columns: 1fr 1fr; }
+    .svc li, .svc li:not(:nth-child(3n + 1)) { padding: 2rem 1.5rem 2rem 0; border-left: 0; }
+    .svc li:nth-child(even) { padding-left: 1.5rem; border-left: 1px solid var(--line-on-maroon); }
+    .plan { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  }
+  @media (max-width: 600px) {
+    .svc { grid-template-columns: minmax(0, 1fr); }
+    .svc li, .svc li:nth-child(even) { padding: 1.6rem 0; border-left: 0; }
+  }
+</style>

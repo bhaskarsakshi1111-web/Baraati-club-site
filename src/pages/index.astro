@@ -1,0 +1,279 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import ToranRule from '../components/ToranRule.astro';
+import FunctionsIndex from '../components/FunctionsIndex.astro';
+import FaqList from '../components/FaqList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { images, services, process, promises, offerings, areas, faqs, whatsappLink } from '../data/site';
+---
+<Base
+  title="Wedding Planners in Mumbai & Navi Mumbai | The Baraati Club"
+  description="Wedding planners in Mumbai and Navi Mumbai for haldi, mehndi, sangeet, baraat, pheras, reception and decor. One devoted team, transparent budgets. Plan your shaadi."
+  overlayHeader
+>
+  <!-- Hero -->
+  <section class="hero" data-hero aria-labelledby="hero-title">
+    <Image src={images.hero} alt="A ballroom wedding mandap glowing beneath a crystal chandelier" widths={[800, 1280, 1920, 2400]} sizes="100vw" class="hero-img" loading="eager" fetchpriority="high" data-hero-img />
+    <div class="hero-veil"></div>
+    <div class="wrap hero-inner">
+      <h1 id="hero-title" class="display" data-reveal>Shaadi ki har <em class="hl" data-hi="रस्म"><span class="hl-en">rasm</span></em>,<br /><em class="hl" data-hi="ख़ूबसूरती से"><span class="hl-en">beautifully</span></em> done.</h1>
+      <p class="hero-sub" data-reveal>Haldi, Mehndi, Sangeet, the Wedding and everything in between — designed, planned and run by one devoted team.</p>
+      <div class="btn-row" data-reveal>
+        <a class="btn" href="/enquire/">Plan your celebration <Icon name="arrow" /></a>
+        <a class="btn btn--ghost" href={whatsappLink()} target="_blank" rel="noopener"><Icon name="whatsapp" />WhatsApp us</a>
+      </div>
+      <ul class="hero-functions" data-reveal aria-label="Functions we plan">{["Haldi", "Mehndi", "Sangeet", "Baraat", "Pheras", "Reception", "Decor"].map((f) => <li>{f}</li>)}</ul>
+    </div>
+    <span class="mood-tag">Mood</span>
+  </section>
+
+  <!-- Intro -->
+  <section class="section intro" aria-labelledby="intro-title">
+    <div class="wrap intro-grid">
+      <div data-reveal>
+        <h2 id="intro-title" class="h2">A wedding is never just one day.</h2>
+        <ToranRule />
+      </div>
+      <div class="prose intro-prose" data-reveal>
+        <p class="lede">It is a haldi on the terrace, a mehndi that runs into the evening, a sangeet past midnight, a baraat dancing down the lane, pheras at the muhurat and a reception for hundreds.</p>
+        <p>We plan, design and run every one of them with one devoted team, across Mumbai &amp; Navi Mumbai. You stay with your family; we handle the rest.</p>
+        <a class="link-arrow" href="/how-we-work/">How we work <Icon name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Functions -->
+  <section class="section functions" aria-labelledby="functions-title">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <h2 id="functions-title" class="h2">Five celebrations, <em class="hl" data-hi="एक कहानी"><span class="hl-en">one story</span></em>.</h2>
+        <p class="lede">Each ceremony gets its own mood, décor and run-sheet — stitched together so the whole wedding feels like one.</p>
+      </div>
+      <FunctionsIndex />
+    </div>
+  </section>
+
+  <!-- Services (maroon, the 30%) -->
+  <section class="section section--maroon services" aria-labelledby="services-title">
+    <div class="wrap services-grid">
+      <div class="services-head" data-reveal>
+        <h2 id="services-title" class="h2">Every ritual, every <em class="hl" data-hi="बारीकी"><span class="hl-en">detail</span></em>.</h2>
+        <ToranRule />
+        <a class="link-arrow" href="/services/">All services <Icon name="arrow" /></a>
+      </div>
+      <ul class="services-list">
+        {services.map((s) => (
+          <li data-reveal>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="section process" aria-labelledby="process-title">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <h2 id="process-title" class="h2">From first <em class="hl" data-hi="चाय"><span class="hl-en">chai</span></em> to <em class="hl" data-hi="विदाई"><span class="hl-en">vidaai</span></em>.</h2>
+        <p class="lede">One planner, one plan, and a crew that shows up early. Here is how your shaadi comes together.</p>
+      </div>
+      <ol class="steps">
+        {process.map((p, i) => (
+          <li data-reveal>
+            <span class="step-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{p.title}</h3>
+            <p>{p.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Promises -->
+  <section class="section section--tint promises" aria-labelledby="promises-title">
+    <div class="wrap promises-grid">
+      <div class="promises-img arch" data-reveal-mask>
+        <Image src={images.bridal} alt="A bride’s hennaed hands resting on a red and gold embroidered lehenga" widths={[600, 900, 1200]} sizes="(max-width: 900px) 100vw, 40vw" />
+        <span class="mood-tag">Mood</span>
+      </div>
+      <div class="promises-text">
+        <div data-reveal>
+          <h2 id="promises-title" class="h2">Why families <em class="hl" data-hi="भरोसा"><span class="hl-en">trust</span></em> us.</h2>
+          <p class="lede">The Baraati promise: the same dedication for an intimate haldi at home as for a three-day celebration.</p>
+        </div>
+        <ul class="promise-list">
+          {promises.map((p) => (
+            <li data-reveal>
+              <Icon name="check" class="tick" />
+              <div><h3>{p.title}</h3><p>{p.text}</p></div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Offerings -->
+  <section class="section offerings" aria-labelledby="offerings-title">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <h2 id="offerings-title" class="h2">Choose your <em class="hl" data-hi="जश्न"><span class="hl-en">celebration</span></em>.</h2>
+        <p class="lede">Every wedding is quoted personally — packages are a starting point, never a limit.</p>
+      </div>
+      <div class="offer-table">
+        {offerings.map((o) => (
+          <article class="offer" data-reveal>
+            <h3>{o.title}</h3>
+            <p class="offer-for">{o.for}</p>
+            <ul>{o.includes.map((x) => <li>{x}</li>)}</ul>
+            <a class="link-arrow" href={`/enquire/?plan=${encodeURIComponent(o.title)}`}>Enquire <Icon name="arrow" /></a>
+          </article>
+        ))}
+      </div>
+      <p class="fee-note">Fees are shared in a written proposal after our first conversation, before anything is booked.</p>
+    </div>
+  </section>
+
+  <!-- Areas -->
+  <section class="section section--maroon areas" aria-labelledby="areas-title">
+    <div class="wrap areas-grid">
+      <div data-reveal>
+        <h2 id="areas-title" class="h2">Across Mumbai &amp; Navi Mumbai.</h2>
+        <p class="lede">Hotel ballrooms, banquet halls, club lawns, bungalow gardens and building terraces. We know the city’s venues, its vendors and, yes, its traffic.</p>
+      </div>
+      <div class="area-cols" data-reveal>
+        <div>
+          <h3>Mumbai</h3>
+          <ul>{areas.mumbai.map((a) => <li>{a}</li>)}</ul>
+        </div>
+        <div>
+          <h3>Navi Mumbai</h3>
+          <ul>{areas.naviMumbai.map((a) => <li>{a}</li>)}</ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section faq-sec" aria-labelledby="faq-title">
+    <div class="wrap faq-grid">
+      <div data-reveal>
+        <h2 id="faq-title" class="h2">Questions families ask us.</h2>
+        <a class="link-arrow" href="/faq/">All questions <Icon name="arrow" /></a>
+      </div>
+      <FaqList items={faqs.slice(0, 4)} />
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  /* Hero */
+  .hero { position: relative; min-height: 100svh; display: flex; align-items: flex-end; color: #fbf6ef; overflow: hidden; isolation: isolate; }
+  .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+  .hero-veil { position: absolute; inset: 0; z-index: -1; background:
+    linear-gradient(180deg, rgba(20, 6, 10, 0.6) 0%, rgba(20, 6, 10, 0.3) 28%, rgba(20, 6, 10, 0.55) 55%, rgba(20, 6, 10, 0.92) 100%),
+    linear-gradient(90deg, rgba(20, 6, 10, 0.85) 0%, rgba(20, 6, 10, 0.65) 40%, rgba(20, 6, 10, 0.2) 75%); }
+  .hero h1, .hero-sub { text-shadow: 0 2px 24px rgba(10, 3, 5, 0.55); }
+  .hero-inner { padding-block: 9rem clamp(3rem, 7vw, 5.5rem); display: grid; gap: 1.6rem; justify-items: start; }
+  .hero h1 { max-width: 11em; }
+  .hero-sub { font-size: var(--step-1); line-height: 1.5; max-width: 30em; color: rgba(251, 246, 239, 0.95); }
+  .hero .btn-row { margin-top: 0.6rem; }
+  .hero .btn--ghost { color: #fbf6ef; }
+  .hero-functions { display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid rgba(251, 246, 239, 0.25); font-size: 0.78rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(251, 246, 239, 0.78); }
+
+  /* Shared section head */
+  .section-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem 4rem; align-items: end; margin-bottom: clamp(3rem, 6vw, 5rem); }
+  .section-head .lede { justify-self: end; }
+
+  /* Intro */
+  .intro-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 3rem 6rem; }
+  .intro-prose { display: grid; gap: 1.4rem; justify-items: start; }
+  .intro-prose .lede { color: var(--ink); }
+
+  .functions { padding-top: 0; }
+
+  /* Services */
+  .services-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr); gap: 3rem 6rem; }
+  .services-head { display: grid; gap: 1.5rem; align-content: start; justify-items: start; position: sticky; top: 7rem; }
+  .services-head .toran-rule { margin-top: 0; }
+  .services-list { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line-on-maroon); }
+  .services-list li { padding: 2rem 2rem 2.2rem 0; border-bottom: 1px solid var(--line-on-maroon); }
+  .services-list li:nth-child(even) { padding-left: 2rem; padding-right: 0; border-left: 1px solid var(--line-on-maroon); }
+  .services-list h3 { font-size: var(--step-2); margin-bottom: 0.7rem; }
+  .services-list p { color: var(--on-maroon-soft); font-size: var(--step--1); line-height: 1.6; max-width: 30em; }
+
+  /* Process */
+  .steps { display: grid; grid-template-columns: repeat(5, 1fr); position: relative; }
+  .steps::before { content: ''; position: absolute; left: 0; right: 0; top: 1.05rem; height: 1px; background: var(--gold-soft); }
+  .steps li { position: relative; padding-right: 1.75rem; }
+  .step-num { display: inline-block; background: var(--porcelain); padding-right: 0.9rem; font-family: var(--font-body); font-weight: 300; letter-spacing: 0.06em; font-variant-numeric: lining-nums tabular-nums; font-size: 1.5rem; color: var(--gold-text); position: relative; }
+  .steps h3 { font-size: var(--step-1); margin: 1.5rem 0 0.6rem; }
+  .steps p { color: var(--ink-soft); font-size: var(--step--1); line-height: 1.6; }
+
+  /* Promises */
+  .promises-grid { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr); gap: 3rem clamp(3rem, 7vw, 7rem); align-items: center; }
+  .promises-img { position: relative; aspect-ratio: 4 / 5; }
+  .promises-text { display: grid; gap: 2.5rem; }
+  .promises-text .lede { margin-top: 1.25rem; }
+  .promise-list { display: grid; gap: 1.6rem; }
+  .promise-list li { display: grid; grid-template-columns: auto 1fr; gap: 1.1rem; padding-top: 1.6rem; border-top: 1px solid var(--line); }
+  .tick { width: 1.4rem; height: 1.4rem; color: var(--gold-text); margin-top: 0.2rem; }
+  .promise-list h3 { font-size: var(--step-1); margin-bottom: 0.35rem; }
+  .promise-list p { color: var(--ink-soft); font-size: var(--step--1); }
+
+  /* Offerings */
+  .offer-table { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, auto); border-top: 1px solid var(--maroon); }
+  .offer { padding: 2rem 2rem 2.4rem 0; display: grid; grid-row: span 4; grid-template-rows: subgrid; gap: 1rem; align-content: start; justify-items: start; }
+  .offer + .offer { padding-left: 2rem; border-left: 1px solid var(--line); }
+  .offer h3 { font-size: var(--step-2); }
+  .offer-for { color: var(--ink-soft); font-size: var(--step--1); line-height: 1.6; min-height: 4.8em; }
+  .offer ul { display: grid; gap: 0.5rem; font-size: var(--step--1); padding-block: 1rem; border-top: 1px solid var(--line); width: 100%; }
+  .offer li { padding-left: 1.1rem; position: relative; }
+  .offer li::before { content: ''; position: absolute; left: 0; top: 0.72em; width: 0.4rem; height: 1px; background: var(--gold); }
+  .fee-note { margin-top: 2.5rem; font-size: var(--step--1); color: var(--ink-soft); }
+
+  /* Areas */
+  .areas-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 3rem 6rem; align-items: start; }
+  .areas-grid .lede { margin-top: 1.5rem; }
+  .area-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .area-cols h3 { font-size: var(--step-1); color: var(--gold); padding-bottom: 0.9rem; border-bottom: 1px solid var(--line-on-maroon); margin-bottom: 1rem; }
+  .area-cols li { color: var(--on-maroon-soft); padding-block: 0.3rem; }
+
+  /* FAQ */
+  .faq-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr); gap: 3rem 6rem; }
+  .faq-grid > div:first-child { display: grid; gap: 1.5rem; align-content: start; justify-items: start; }
+
+  @media (max-width: 1080px) {
+    .steps { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .steps::before { left: 1.05rem; right: auto; top: 0; bottom: 0; width: 1px; height: auto; }
+    .steps li { padding: 0 0 2.2rem 3.75rem; }
+    .step-num { position: absolute; left: 0; top: 0; padding: 0.2rem 0; background: var(--porcelain); }
+    .steps h3 { margin-top: 0.15rem; }
+    .offer-table { grid-template-columns: 1fr 1fr; }
+    .offer:nth-child(3) { padding-left: 0; border-left: 0; }
+    .offer:nth-child(n + 3) { border-top: 1px solid var(--line); }
+  }
+  @media (max-width: 900px) {
+    .section-head, .intro-grid, .services-grid, .promises-grid, .areas-grid, .faq-grid { grid-template-columns: minmax(0, 1fr); }
+    .section-head .lede { justify-self: start; }
+    .services-head { position: static; }
+    .promises-img { max-width: 28rem; }
+  }
+  @media (max-width: 640px) {
+    .services-list { grid-template-columns: minmax(0, 1fr); }
+    .services-list li, .services-list li:nth-child(even) { padding: 1.6rem 0; border-left: 0; }
+    .offer-table { grid-template-columns: minmax(0, 1fr); }
+    .offer, .offer + .offer { padding: 1.8rem 0; border-left: 0; }
+    .offer + .offer { border-top: 1px solid var(--line); }
+    .offer-for { min-height: 0; }
+    .hero-functions { letter-spacing: 0.14em; line-height: 1.9; }
+    .hero-inner { padding-bottom: 6rem; }
+    .hero-veil { background: linear-gradient(180deg, rgba(20, 6, 10, 0.7) 0%, rgba(20, 6, 10, 0.55) 30%, rgba(20, 6, 10, 0.82) 55%, rgba(20, 6, 10, 0.95) 100%); }
+  }
+</style>

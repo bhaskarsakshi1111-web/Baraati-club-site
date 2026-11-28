@@ -1,0 +1,133 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/brand/logo-round.png';
+import Icon from './Icon.astro';
+import { nav, functions, whatsappLink } from '../data/site';
+
+interface Props { overlay?: boolean }
+const { overlay = false } = Astro.props;
+const path = Astro.url.pathname;
+---
+<header class:list={['site-header', { 'is-overlay': overlay }]} data-header>
+  <div class="bar wrap">
+    <a class="brand" href="/" aria-label="The Baraati Club, home">
+      <Image src={logo} alt="" width={88} height={88} class="brand-mark" loading="eager" />
+      <span class="brand-word">The Baraati Club</span>
+    </a>
+
+    <nav class="nav" aria-label="Main">
+      <ul>
+        {nav.map((item) => (
+          <li><a href={item.href} aria-current={path.startsWith(item.href) ? 'page' : undefined}>{item.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="actions">
+      <a class="btn btn-enquire" href="/enquire/">Plan your celebration</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-btn>
+        <Icon name="menu" class="i-open" /><Icon name="close" class="i-close" />
+        <span class="visually-hidden">Menu</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobile-menu" hidden data-menu>
+    <div class="wrap mobile-inner">
+      <ul class="m-primary">
+        {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        <li><a href="/enquire/">Enquire</a></li>
+      </ul>
+      <ul class="m-functions" aria-label="Functions">
+        {functions.map((f) => <li><a href={`/${f.slug}/`}>{f.name}</a></li>)}
+      </ul>
+      <a class="btn" href={whatsappLink()} target="_blank" rel="noopener"><Icon name="whatsapp" />WhatsApp us</a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    color: var(--ink);
+    background: rgba(250, 249, 247, 0.94);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: saturate(1.2) blur(10px);
+    transition: background-color 0.4s var(--ease-out), color 0.4s var(--ease-out), border-color 0.4s var(--ease-out);
+  }
+  .site-header.is-overlay {
+    position: fixed; inset: 0 0 auto 0;
+    background: transparent; color: #fbf6ef; border-color: transparent; backdrop-filter: none;
+  }
+  .site-header.is-overlay.is-scrolled {
+    background: rgba(250, 249, 247, 0.96); color: var(--ink); border-color: var(--line);
+    backdrop-filter: saturate(1.2) blur(10px);
+  }
+  .bar { display: flex; align-items: center; gap: 2rem; min-height: 5rem; }
+  .brand { display: inline-flex; align-items: center; gap: 0.85rem; text-decoration: none; flex: none; }
+  .brand-mark { width: 2.75rem; height: 2.75rem; }
+  .brand-word { font-family: var(--font-display); font-size: 1.3rem; letter-spacing: 0.02em; white-space: nowrap; }
+
+  .nav { margin-left: auto; }
+  .nav ul { display: flex; gap: 2.25rem; }
+  .nav a {
+    font-size: 0.8rem; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 450;
+    text-decoration: none; padding-block: 0.5rem; border-bottom: 1px solid transparent;
+    transition: border-color 0.3s var(--ease-out);
+  }
+  .nav a:hover, .nav a[aria-current='page'] { border-color: var(--gold); }
+
+  .actions { display: flex; align-items: center; gap: 0.75rem; }
+  .btn-enquire { min-height: 2.9rem; padding: 0.7rem 1.3rem; }
+  .is-overlay:not(.is-scrolled):not(.menu-open) .btn-enquire { --btn-bg: transparent; --btn-fg: #fbf6ef; border-color: rgba(251, 246, 239, 0.6); }
+  .is-overlay:not(.is-scrolled):not(.menu-open) .btn-enquire:hover { border-color: var(--gold); --btn-fg: var(--gold); }
+
+  .menu-btn {
+    display: none; width: 2.9rem; height: 2.9rem; align-items: center; justify-content: center;
+    background: none; border: 1px solid currentColor; color: inherit; cursor: pointer;
+  }
+  .menu-btn svg { width: 1.3rem; height: 1.3rem; }
+  .menu-btn .i-close, .menu-btn[aria-expanded='true'] .i-open { display: none; }
+  .menu-btn[aria-expanded='true'] .i-close { display: block; }
+
+  .mobile-menu {
+    background: var(--maroon); color: var(--on-maroon);
+    height: calc(100dvh - 5rem); overflow-y: auto;
+  }
+  .mobile-inner { padding-block: 2rem 3rem; display: grid; gap: 2.5rem; }
+  .m-primary a { display: block; font-family: var(--font-display); font-size: 2rem; text-decoration: none; padding-block: 0.4rem; }
+  .m-functions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem 1.5rem; border-top: 1px solid var(--line-on-maroon); padding-top: 1.5rem; }
+  .m-functions a { color: var(--on-maroon-soft); text-decoration: none; font-size: 0.95rem; display: block; padding-block: 0.35rem; }
+
+  @media (max-width: 1080px) {
+    .nav { display: none; }
+    .actions { margin-left: auto; }
+    .menu-btn { display: inline-flex; }
+  }
+  @media (max-width: 560px) {
+    .btn-enquire { display: none; }
+    .brand-word { font-size: 1.15rem; }
+  }
+  .site-header.menu-open { background: var(--maroon); color: var(--on-maroon); border-color: var(--line-on-maroon); }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  const btn = document.querySelector<HTMLButtonElement>('[data-menu-btn]');
+  const menu = document.querySelector<HTMLElement>('[data-menu]');
+  if (header) {
+    const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 40);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+  if (btn && menu && header) {
+    const setOpen = (open: boolean) => {
+      btn.setAttribute('aria-expanded', String(open));
+      menu.hidden = !open;
+      header.classList.toggle('menu-open', open);
+      document.documentElement.style.overflow = open ? 'hidden' : '';
+    };
+    btn.addEventListener('click', () => setOpen(btn.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { setOpen(false); btn.focus(); } });
+  }
+</script>

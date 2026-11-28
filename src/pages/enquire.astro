@@ -1,0 +1,357 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import { contact, contactIsPlaceholder, functions, offerings, whatsappLink, web3formsKey } from '../data/site';
+
+const guestRanges = ['Under 100', '100 – 250', '250 – 500', '500 – 1,000', 'Over 1,000'];
+const areaOptions = ['South Mumbai', 'Western suburbs', 'Central suburbs', 'Navi Mumbai', 'Not decided yet'];
+const budgets = ['Under ₹15 lakh', '₹15 – 30 lakh', '₹30 – 60 lakh', '₹60 lakh – ₹1 crore', 'Above ₹1 crore', 'Prefer to discuss'];
+const roles = ['Bride', 'Groom', 'Parent', 'Family member', 'Other'];
+---
+<Base title="Plan Your Wedding: Free Consultation" description="Tell us about your wedding in Mumbai or Navi Mumbai: dates, functions, guests and budget. Get a free consultation; we reply within one working day." mobileBar={false}>
+  <PageHead
+    title='Let’s plan your <em class="hl" data-hi="शादी"><span class="hl-en">shaadi</span></em>.'
+    lede="Tell us a little about your celebration — we reply within one working day."
+    crumbs={[{ href: '/enquire/', label: 'Enquire' }]}
+  />
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap enquire">
+      <div class="form-col">
+        <form id="enquiry" class="enquiry" novalidate data-key={web3formsKey} data-wa={contact.whatsapp} data-preview={contactIsPlaceholder ? "true" : undefined}>
+          <ol class="progress" aria-label="Progress">
+            <li class="is-current" data-progress="1"><span>1</span>The wedding</li>
+            <li data-progress="2"><span>2</span>The details</li>
+            <li data-progress="3"><span>3</span>About you</li>
+          </ol>
+          <p class="visually-hidden" aria-live="polite" data-step-announce></p>
+
+          <fieldset class="step" data-step="1">
+            <legend class="h3">The wedding</legend>
+            <div class="field">
+              <label for="date">Wedding date</label>
+              <input id="date" name="Wedding date" type="date" />
+              <label class="inline-check"><input type="checkbox" name="Date not fixed" value="Yes" data-date-unknown /> We haven’t fixed a date yet</label>
+              <p class="error" id="date-error" hidden>Choose a date, or tick “We haven’t fixed a date yet”.</p>
+            </div>
+            <div class="field" role="group" aria-labelledby="fn-label" aria-describedby="fn-error">
+              <p class="label" id="fn-label">Which functions would you like us to plan?</p>
+              <div class="chips">
+                {functions.map((f) => (
+                  <label class="chip"><input type="checkbox" name="Functions" value={f.name} data-fn={f.slug} /><span>{f.name}</span></label>
+                ))}
+                <label class="chip"><input type="checkbox" name="Functions" value="Not sure yet" /><span>Not sure yet</span></label>
+              </div>
+              <p class="error" id="fn-error" hidden>Choose at least one function.</p>
+            </div>
+          </fieldset>
+
+          <fieldset class="step" data-step="2">
+            <legend class="h3">The details</legend>
+            <div class="grid-2">
+              <div class="field">
+                <label for="guests">Approximate guests</label>
+                <select id="guests" name="Guests">
+                  <option value="">Choose a range</option>
+                  {guestRanges.map((g) => <option>{g}</option>)}
+                </select>
+              </div>
+              <div class="field">
+                <label for="area">Where is the wedding?</label>
+                <select id="area" name="Area">
+                  <option value="">Choose an area</option>
+                  {areaOptions.map((a) => <option>{a}</option>)}
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="budget">Overall wedding budget <span class="opt">(optional, helps us plan honestly)</span></label>
+              <select id="budget" name="Budget">
+                <option value="">Choose a range</option>
+                {budgets.map((b) => <option>{b}</option>)}
+              </select>
+            </div>
+            <div class="field" role="group" aria-labelledby="plan-label">
+              <p class="label" id="plan-label">How would you like to work with us?</p>
+              <div class="chips">
+                {offerings.map((o) => (
+                  <label class="chip"><input type="radio" name="Plan" value={o.title} data-plan={o.title} /><span>{o.title}</span></label>
+                ))}
+                <label class="chip"><input type="radio" name="Plan" value="Not sure yet" /><span>Not sure yet</span></label>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="step" data-step="3">
+            <legend class="h3">About you</legend>
+            <div class="grid-2">
+              <div class="field">
+                <label for="name">Your name</label>
+                <input id="name" name="Name" type="text" autocomplete="name" required aria-describedby="name-error" />
+                <p class="error" id="name-error" hidden>Please tell us your name.</p>
+              </div>
+              <div class="field">
+                <label for="phone">Phone / WhatsApp</label>
+                <input id="phone" name="Phone" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="phone-error phone-hint" />
+                <p class="hint" id="phone-hint">We’ll reply on WhatsApp unless you’d prefer a call.</p>
+                <p class="error" id="phone-error" hidden>Enter a phone number with at least 10 digits.</p>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="email">Email <span class="opt">(optional)</span></label>
+                <input id="email" name="Email" type="email" autocomplete="email" aria-describedby="email-error" />
+                <p class="error" id="email-error" hidden>That email address doesn’t look complete.</p>
+              </div>
+              <div class="field">
+                <label for="role">You are the… <span class="opt">(optional)</span></label>
+                <select id="role" name="Role">
+                  <option value="">Choose one</option>
+                  {roles.map((r) => <option>{r}</option>)}
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="note">Anything we should know? <span class="opt">(optional)</span></label>
+              <textarea id="note" name="Note" rows="4" placeholder="Your venue, your customs, an idea you love…"></textarea>
+            </div>
+          </fieldset>
+
+          <div class="form-nav">
+            <button type="button" class="btn btn--ghost back" data-back hidden>Back</button>
+            <button type="button" class="btn btn--maroon" data-next>Continue <Icon name="arrow" /></button>
+            <button type="submit" class="btn" data-submit hidden>Send enquiry <Icon name="arrow" /></button>
+          </div>
+          <p class="form-status error" role="alert" data-status hidden></p>
+        </form>
+
+        <div class="success" data-success hidden tabindex="-1">
+          <Icon name="check" class="success-icon" />
+          <h2 class="h2">Thank you<span data-success-name></span>.</h2>
+          <p class="lede" data-success-text>We’ve received your enquiry and will be in touch shortly.</p>
+          <a class="link-arrow" href="#" data-success-wa hidden target="_blank" rel="noopener">Open WhatsApp again <Icon name="arrow" /></a>
+        </div>
+
+        <noscript>
+          <p class="noscript">This form needs JavaScript. You can also reach us directly on <a href={whatsappLink()}>WhatsApp</a> or at <a href={`mailto:${contact.email}`}>{contact.email}</a>.</p>
+        </noscript>
+      </div>
+
+      <aside class="aside" aria-label="Other ways to reach us">
+        <h2 class="h3">Prefer to talk?</h2>
+        <ul class="direct">
+          <li><a href={whatsappLink()} target="_blank" rel="noopener"><Icon name="whatsapp" /><span><strong>WhatsApp</strong>The quickest way to reach a planner</span></a></li>
+          <li><a href={contact.phoneHref}><Icon name="phone" /><span><strong>Call</strong>{contact.phoneDisplay}</span></a></li>
+          <li><a href={`mailto:${contact.email}`}><Icon name="mail" /><span><strong>Email</strong>{contact.email}</span></a></li>
+        </ul>
+        <h3 class="next-title">What happens next</h3>
+        <ol class="next">
+          <li>We reply within one working day.</li>
+          <li>We meet your families for chai, in person or on a call.</li>
+          <li>You receive a written proposal with scope and fees.</li>
+        </ol>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .enquire { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.8fr); gap: 3rem clamp(3rem, 6vw, 6rem); align-items: start; }
+
+  .progress { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin-bottom: 3rem; counter-reset: s; }
+  .progress li { display: flex; align-items: center; gap: 0.7rem; padding-top: 0.9rem; border-top: 2px solid var(--line); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); transition: border-color 0.4s var(--ease-out), color 0.4s var(--ease-out); }
+  .progress span { display: inline-grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%; border: 1px solid currentColor; font-size: 0.75rem; letter-spacing: 0; }
+  .progress li.is-current { border-color: var(--maroon); color: var(--maroon); }
+  .progress li.is-done { border-color: var(--gold); color: var(--gold-text); }
+
+  .step { border: 0; padding: 0; margin: 0; display: grid; gap: 2rem; }
+  :global(.js) .step:not(.is-active) { display: none; }
+  .step legend { padding: 0; margin-bottom: 0.5rem; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .field { display: grid; gap: 0.55rem; align-content: start; }
+  .field > label, .label { font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; color: var(--ink); }
+  .opt { text-transform: none; letter-spacing: 0; font-weight: 380; color: var(--ink-soft); }
+  input[type='text'], input[type='tel'], input[type='email'], input[type='date'], select, textarea {
+    width: 100%; font: inherit; font-size: 1.05rem; color: var(--ink);
+    background: #fff; border: 1px solid rgba(35, 26, 23, 0.28); border-radius: 0;
+    padding: 0.85rem 1rem; min-height: 3.25rem;
+    transition: border-color 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
+  }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--maroon); box-shadow: 0 0 0 3px rgba(200, 150, 62, 0.35); }
+  input::placeholder, textarea::placeholder { color: #7d6f69; }
+  [aria-invalid='true'] { border-color: #a3242f !important; }
+  textarea { resize: vertical; min-height: 7rem; }
+  select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--maroon) 50%), linear-gradient(135deg, var(--maroon) 50%, transparent 50%); background-position: calc(100% - 1.25rem) 55%, calc(100% - 0.9rem) 55%; background-size: 0.35rem 0.35rem; background-repeat: no-repeat; padding-right: 2.5rem; }
+  .inline-check { display: inline-flex; align-items: center; gap: 0.6rem; font-size: 0.95rem; color: var(--ink-soft); cursor: pointer; }
+  .inline-check input { width: 1.1rem; height: 1.1rem; accent-color: var(--maroon); }
+  .hint { font-size: 0.88rem; color: var(--ink-soft); }
+  .error { font-size: 0.9rem; color: #a3242f; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .chip { position: relative; cursor: pointer; }
+  .chip input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .chip span { display: inline-flex; align-items: center; min-height: 2.9rem; padding: 0.6rem 1.15rem; border: 1px solid rgba(35, 26, 23, 0.28); background: #fff; font-size: 0.98rem; transition: all 0.3s var(--ease-out); }
+  .chip:hover span { border-color: var(--maroon); }
+  .chip input:checked + span { background: var(--maroon); border-color: var(--maroon); color: var(--on-maroon); }
+  .chip input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+  .form-nav { display: flex; gap: 0.9rem; margin-top: 2.75rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+  .form-nav .back { color: var(--maroon); }
+  [data-next], [data-submit] { margin-left: auto; }
+  .btn[disabled] { opacity: 0.6; cursor: progress; }
+  .form-status { margin-top: 1rem; }
+
+  .success { display: grid; gap: 1.25rem; justify-items: start; padding-block: 2rem; }
+  .success:focus { outline: none; }
+  .success-icon { width: 3rem; height: 3rem; color: var(--gold-text); }
+
+  .noscript { padding: 1.5rem; border: 1px solid var(--line); }
+
+  .aside { background: var(--maroon); color: var(--on-maroon); padding: clamp(2rem, 4vw, 3rem); position: sticky; top: 7rem; }
+  .direct { margin-top: 1.75rem; border-top: 1px solid var(--line-on-maroon); }
+  .direct a { display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: start; padding-block: 1.2rem; border-bottom: 1px solid var(--line-on-maroon); text-decoration: none; }
+  .direct svg { width: 1.4rem; height: 1.4rem; color: var(--gold); margin-top: 0.15rem; }
+  .direct span { display: grid; color: var(--on-maroon-soft); font-size: 0.95rem; }
+  .direct strong { font-weight: 500; color: var(--on-maroon); font-size: 1rem; }
+  .direct a:hover strong { color: var(--gold); }
+  .next-title { font-size: var(--step-1); margin: 2.25rem 0 1rem; }
+  .next { counter-reset: n; display: grid; gap: 0.8rem; }
+  .next li { counter-increment: n; display: grid; grid-template-columns: 1.75rem 1fr; color: var(--on-maroon-soft); font-size: 0.95rem; }
+  .next li::before { content: counter(n); color: var(--gold); font-variant-numeric: lining-nums; }
+
+  @media (max-width: 960px) {
+    .enquire { grid-template-columns: minmax(0, 1fr); }
+    .aside { position: static; }
+  }
+  @media (max-width: 600px) {
+    .grid-2 { grid-template-columns: minmax(0, 1fr); }
+    .progress li { font-size: 0; gap: 0; }
+    .progress span { font-size: 0.75rem; }
+  }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#enquiry');
+  if (form) {
+    document.documentElement.classList.add('js');
+    const steps = Array.from(form.querySelectorAll<HTMLFieldSetElement>('[data-step]'));
+    const progress = Array.from(form.querySelectorAll<HTMLElement>('[data-progress]'));
+    const back = form.querySelector<HTMLButtonElement>('[data-back]')!;
+    const next = form.querySelector<HTMLButtonElement>('[data-next]')!;
+    const submit = form.querySelector<HTMLButtonElement>('[data-submit]')!;
+    const announce = form.querySelector<HTMLElement>('[data-step-announce]')!;
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const success = document.querySelector<HTMLElement>('[data-success]')!;
+    let current = 0;
+
+    // Preselect from the URL (?function=haldi or ?plan=Full planning)
+    const params = new URLSearchParams(location.search);
+    const fn = params.get('function');
+    if (fn) form.querySelector<HTMLInputElement>(`[data-fn="${CSS.escape(fn)}"]`)?.setAttribute('checked', '');
+    const plan = params.get('plan');
+    if (plan) form.querySelector<HTMLInputElement>(`[data-plan="${CSS.escape(plan)}"]`)?.setAttribute('checked', '');
+
+    const show = (i: number, focus = true) => {
+      current = i;
+      steps.forEach((s, j) => s.classList.toggle('is-active', j === i));
+      progress.forEach((p, j) => {
+        p.classList.toggle('is-current', j === i);
+        p.classList.toggle('is-done', j < i);
+        if (j === i) p.setAttribute('aria-current', 'step'); else p.removeAttribute('aria-current');
+      });
+      back.hidden = i === 0;
+      next.hidden = i === steps.length - 1;
+      submit.hidden = i !== steps.length - 1;
+      announce.textContent = `Step ${i + 1} of ${steps.length}: ${steps[i].querySelector('legend')?.textContent ?? ''}`;
+      if (focus) steps[i].querySelector<HTMLElement>('input, select, textarea')?.focus({ preventScroll: true });
+      if (focus) form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+
+    const setError = (id: string, show: boolean, field?: HTMLElement | null) => {
+      const el = document.getElementById(id);
+      if (el) el.hidden = !show;
+      if (field) field.setAttribute('aria-invalid', show ? 'true' : 'false');
+      return !show;
+    };
+
+    const validate = (i: number) => {
+      let ok = true;
+      if (i === 0) {
+        const date = form.querySelector<HTMLInputElement>('#date')!;
+        const unknown = form.querySelector<HTMLInputElement>('[data-date-unknown]')!;
+        ok = setError('date-error', !date.value && !unknown.checked, date) && ok;
+        const anyFn = form.querySelectorAll('input[name="Functions"]:checked').length > 0;
+        ok = setError('fn-error', !anyFn) && ok;
+      }
+      if (i === 2) {
+        const name = form.querySelector<HTMLInputElement>('#name')!;
+        const phone = form.querySelector<HTMLInputElement>('#phone')!;
+        const email = form.querySelector<HTMLInputElement>('#email')!;
+        ok = setError('name-error', name.value.trim().length < 2, name) && ok;
+        ok = setError('phone-error', phone.value.replace(/\D/g, '').length < 10, phone) && ok;
+        ok = setError('email-error', !!email.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value), email) && ok;
+      }
+      if (!ok) steps[i].querySelector<HTMLElement>('[aria-invalid="true"], .error:not([hidden])')?.scrollIntoView({ block: 'center' });
+      if (!ok) steps[i].querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+      return ok;
+    };
+
+    next.addEventListener('click', () => { if (validate(current)) show(current + 1); });
+    back.addEventListener('click', () => show(current - 1));
+
+    const summary = () => {
+      const data = new FormData(form);
+      const lines: string[] = [];
+      const seen = new Set<string>();
+      for (const key of data.keys()) {
+        if (seen.has(key)) continue;
+        seen.add(key);
+        const vals = data.getAll(key).map(String).filter(Boolean);
+        if (vals.length) lines.push(`${key}: ${vals.join(', ')}`);
+      }
+      return lines;
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!validate(2)) return;
+      status.hidden = true;
+      const name = (form.querySelector<HTMLInputElement>('#name')!.value || '').trim().split(' ')[0];
+      const key = form.dataset.key;
+      const lines = summary();
+      submit.disabled = true;
+      try {
+        if (form.dataset.preview === 'true') {
+          // Pre-launch: the studio's number is a placeholder, so nothing can be delivered.
+          success.querySelector('[data-success-text]')!.textContent = 'This is a preview of the site. The studio’s WhatsApp number isn’t connected yet, so your details have not been sent anywhere.';
+        } else if (key) {
+          const body = Object.fromEntries(lines.map((l) => { const i = l.indexOf(': '); return [l.slice(0, i), l.slice(i + 2)]; }));
+          const res = await fetch('https://api.web3forms.com/submit', {
+            method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ access_key: key, subject: 'New wedding enquiry', from_name: 'The Baraati Club website', ...body }),
+          });
+          if (!res.ok) throw new Error('send failed');
+        } else {
+          const text = `Hello The Baraati Club, I'd like to plan a wedding.\n\n${lines.join('\n')}`;
+          const url = `https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(text)}`;
+          window.open(url, '_blank', 'noopener');
+          const again = success.querySelector<HTMLAnchorElement>('[data-success-wa]')!;
+          again.href = url; again.hidden = false;
+          success.querySelector('[data-success-text]')!.textContent = 'We’ve opened WhatsApp with your details filled in. Press send there and a planner will reply to you personally.';
+        }
+        success.querySelector('[data-success-name]')!.textContent = name ? `, ${name}` : '';
+        form.hidden = true;
+        success.hidden = false;
+        success.focus();
+      } catch {
+        status.textContent = 'Your enquiry could not be sent. Please try again, or message us on WhatsApp.';
+        status.hidden = false;
+      } finally {
+        submit.disabled = false;
+      }
+    });
+
+    show(0, false);
+  }
+</script>

@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import FaqList from '../components/FaqList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { contact, faqs, whatsappLink } from '../data/site';
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+<Base title="Wedding Planner FAQs: Fees & Vendors" description="Answers to what families ask before hiring a wedding planner in Mumbai or Navi Mumbai: areas we cover, fees, vendor prices, timelines and family customs.">
+  <PageHead
+    title="Questions families ask us."
+    lede="Everything families usually want to know before the first chai with us."
+    crumbs={[{ href: '/faq/', label: 'FAQ' }]}
+  />
+  <section class="section" style="padding-top:0">
+    <div class="wrap faq-layout">
+      <FaqList items={faqs} />
+
+      <aside class="aside" aria-label="Ask us directly">
+        <h2 class="h3">Still have a question?</h2>
+        <p class="aside-lede">Say namaste. A planner, not a bot, will reply within one working day.</p>
+        <ul class="direct">
+          <li><a href={whatsappLink('Hello The Baraati Club, I have a question about planning our wedding.')} target="_blank" rel="noopener"><Icon name="whatsapp" /><span><strong>WhatsApp</strong>The quickest way to reach a planner</span></a></li>
+          <li><a href={contact.phoneHref}><Icon name="phone" /><span><strong>Call</strong>{contact.phoneDisplay}</span></a></li>
+          <li><a href={`mailto:${contact.email}`}><Icon name="mail" /><span><strong>Email</strong>{contact.email}</span></a></li>
+        </ul>
+        <a class="btn aside-btn" href="/enquire/">Plan your celebration <Icon name="arrow" /></a>
+      </aside>
+    </div>
+  </section>
+  <CtaBand />
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+</Base>
+<style>
+  .faq-layout { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: clamp(3rem, 6vw, 6rem); align-items: start; }
+  .aside { background: var(--maroon); color: var(--on-maroon); padding: clamp(2rem, 3.5vw, 2.75rem); position: sticky; top: 7rem; }
+  .aside h2 { color: var(--on-maroon); }
+  .aside-lede { margin-top: 0.75rem; color: var(--on-maroon-soft); font-size: 0.98rem; line-height: 1.6; }
+  .direct { margin-top: 1.5rem; border-top: 1px solid var(--line-on-maroon); }
+  .direct a { display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: start; padding-block: 1.1rem; border-bottom: 1px solid var(--line-on-maroon); text-decoration: none; }
+  .direct :global(svg) { width: 1.4rem; height: 1.4rem; color: var(--gold); margin-top: 0.15rem; }
+  .direct span { display: grid; color: var(--on-maroon-soft); font-size: 0.95rem; }
+  .direct strong { font-weight: 500; color: var(--on-maroon); font-size: 1rem; }
+  .direct a:hover strong { color: var(--gold); }
+  .aside-btn { margin-top: 1.75rem; width: 100%; justify-content: center; }
+  @media (max-width: 900px) {
+    .faq-layout { grid-template-columns: minmax(0, 1fr); }
+    .aside { position: static; }
+  }
+</style>

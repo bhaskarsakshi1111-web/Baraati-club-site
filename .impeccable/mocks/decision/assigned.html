@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Shagun Register — sketch</title>
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Mukta:wght@400;600;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1440px;height:900px;overflow:hidden;background:#8E1B22;font-family:Mukta,sans-serif;color:#2A1A12;position:relative}
+body:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 2px,transparent 2px 5px),repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 2px,transparent 2px 6px)}
+nav{position:absolute;top:0;left:0;right:0;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 56px;color:#F6E7B8;z-index:3}
+.logo{font-family:"Rozha One";font-size:26px;letter-spacing:.5px}.logo small{display:block;font-family:Mukta;font-size:11px;letter-spacing:3px;color:#F2A71B;margin-top:-6px}
+nav ul{display:flex;gap:36px;list-style:none;font-size:15px;font-weight:600}
+nav .wa{background:#F2A71B;color:#2A1A12;padding:10px 20px;border-radius:999px;font-weight:700;font-size:15px}
+.toran{position:absolute;left:-40px;right:-40px;top:58px;height:120px;z-index:4}
+.book{position:absolute;left:64px;right:64px;top:128px;bottom:-40px;display:grid;grid-template-columns:1fr 1fr;filter:drop-shadow(0 30px 40px rgba(0,0,0,.35))}
+.pg{background:#F6E7B8;position:relative;padding:64px 56px 0 88px;background-image:repeating-linear-gradient(180deg,transparent 0 47px,rgba(142,27,34,.22) 47px 48px)}
+.pg:before{content:"";position:absolute;top:0;bottom:0;left:64px;width:2px;background:#C0392B;opacity:.6}
+.pg.l{border-radius:10px 0 0 0;box-shadow:inset -30px 0 40px -20px rgba(42,26,18,.25)}
+.pg.r{border-radius:0 10px 0 0;box-shadow:inset 30px 0 40px -20px rgba(42,26,18,.25);padding-left:88px}
+.string{position:absolute;left:50%;top:-10px;bottom:0;width:6px;margin-left:-3px;background:#F2B705;z-index:2;border-radius:3px}
+.tag{font-size:13px;letter-spacing:4px;font-weight:700;color:#8E1B22}
+h1{font-family:"Rozha One";font-size:92px;line-height:.95;margin:18px 0 22px;color:#2A1A12}
+h1 em{font-style:normal;color:#C8401A}
+.lede{font-size:21px;line-height:1.5;max-width:470px}
+.entry{margin-top:40px;display:flex;align-items:flex-end;gap:16px;font-family:Kalam;font-size:26px;color:#8E1B22}
+.entry .line{flex:1;border-bottom:2px dashed #8E1B22;height:34px;max-width:240px}
+.cta{display:flex;gap:16px;margin-top:28px}
+.btn{background:#8E1B22;color:#F6E7B8;padding:18px 30px;font-weight:700;font-size:18px;border-radius:4px}
+.btn.o{background:transparent;color:#8E1B22;border:2px solid #8E1B22}
+.rh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.rh h2{font-family:"Rozha One";font-size:34px}.rh span{font-family:Kalam;font-size:18px;color:#8E1B22}
+.row{display:grid;grid-template-columns:70px 1fr 130px;align-items:center;height:72px;border-bottom:1px solid rgba(142,27,34,.25)}
+.row .d{font-family:Kalam;font-size:18px;color:#8E1B22}
+.row b{font-family:"Rozha One";font-weight:400;font-size:28px;display:block;line-height:1}
+.row i{font-style:normal;font-size:14px;color:#5a4233}
+.row .hi{font-size:15px;color:#C8401A;margin-left:8px}
+.stamp{justify-self:end;border:3px solid #C0392B;color:#C0392B;font-weight:700;font-size:13px;letter-spacing:2px;padding:4px 10px;transform:rotate(-6deg);border-radius:4px}
+.row.next{background:rgba(242,167,27,.28);margin:0 -16px;padding:0 16px}
+.row.next .stamp{border-style:dashed;color:#8E1B22;border-color:#8E1B22}
+.row.dim{opacity:.45}
+.place{position:absolute;bottom:56px;left:88px;font-size:13px;letter-spacing:3px;font-weight:700;color:#8E1B22}
+</style></head><body>
+<nav><div class="logo">The Baraati Club<small>MUMBAI · NAVI MUMBAI</small></div>
+<ul><li>The Register</li><li>Functions</li><li>How we work</li><li>About</li></ul><span class="wa">WhatsApp us</span></nav>
+<svg class="toran" viewBox="0 0 1520 120" preserveAspectRatio="none"><path d="M0 20 Q760 150 1520 20" fill="none" stroke="#F2A71B" stroke-width="18" stroke-dasharray="2 14" stroke-linecap="round"/><path d="M0 26 Q760 156 1520 26" fill="none" stroke="#E8622A" stroke-width="14" stroke-dasharray="2 14" stroke-dashoffset="8" stroke-linecap="round"/></svg>
+<div class="book"><div class="string"></div>
+<div class="pg l">
+<div class="tag">शुभ विवाह · THE WEDDING REGISTER</div>
+<h1>Every ritual,<br>written down.<br><em>Then handled.</em></h1>
+<p class="lede">Full-service wedding planning across Mumbai &amp; Navi Mumbai. From haldi to vidaai, one crew keeps the register so your family doesn't have to.</p>
+<div class="entry">Wedding date: <span class="line"></span></div>
+<div class="cta"><span class="btn">Plan my wedding</span><span class="btn o">WhatsApp us</span></div>
+<div class="place">ONE POINT OF CONTACT · EVERYTHING IN WRITING</div>
+</div>
+<div class="pg r">
+<div class="rh"><h2>The Wedding Week</h2><span>a sample run-sheet</span></div>
+<div class="row"><span class="d">Day 1</span><div><b>Haldi</b><i>Morning · marigold mandap, haldi bowls, dhol</i></div><span class="stamp">HANDLED</span></div>
+<div class="row"><span class="d">Day 1</span><div><b>Mehndi</b><i>Evening · artists, seating, mehndi favours</i></div><span class="stamp">HANDLED</span></div>
+<div class="row next"><span class="d">Day 2</span><div><b>Sangeet <span class="hi">← up next</span></b><i>Night · stage, choreographer, sound &amp; light</i></div><span class="stamp">IN HAND</span></div>
+<div class="row dim"><span class="d">Day 3</span><div><b>Baraat</b><i>Ghodi, band, dhol, the walk to the venue</i></div><span class="stamp">HANDLED</span></div>
+<div class="row dim"><span class="d">Day 3</span><div><b>Pheras</b><i>Mandap, pandit, rituals run to the minute</i></div><span class="stamp">HANDLED</span></div>
+<div class="row dim"><span class="d">Day 4</span><div><b>Reception</b><i>Decor, guests, hospitality, send-off</i></div><span class="stamp">HANDLED</span></div>
+</div></div>
+</body></html>

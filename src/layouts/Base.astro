@@ -1,0 +1,104 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import MobileBar from '../components/MobileBar.astro';
+import { contact, contactIsPlaceholder } from '../data/site';
+import { getImage } from 'astro:assets';
+import ogDefault from '../assets/mood/hero.jpg';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  title: string;
+  description: string;
+  overlayHeader?: boolean;
+  ogImage?: ImageMetadata;
+  mobileBar?: boolean;
+  noindex?: boolean;
+}
+const { title, description, overlayHeader = false, ogImage = ogDefault, mobileBar = true, noindex = false } = Astro.props;
+const fullTitle = title.includes('Baraati') ? title : `${title} | The Baraati Club`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const og = await getImage({ src: ogImage, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+const ogUrl = new URL(og.src, Astro.site);
+
+const siteUrl = new URL('/', Astro.site).toString();
+const business: Record<string, unknown> = {
+  '@type': 'ProfessionalService',
+  '@id': `${siteUrl}#business`,
+  name: 'The Baraati Club',
+  description: 'Wedding planners in Mumbai and Navi Mumbai for haldi, mehndi, sangeet, baraat, pheras, reception and decor.',
+  url: siteUrl,
+  logo: new URL('/logo-512.png', Astro.site).toString(),
+  image: ogUrl.toString(),
+  email: contact.email,
+  address: { '@type': 'PostalAddress', addressLocality: 'Mumbai', addressRegion: 'Maharashtra', addressCountry: 'IN' },
+  areaServed: [
+    { '@type': 'City', name: 'Mumbai' },
+    { '@type': 'City', name: 'Navi Mumbai' },
+  ],
+  knowsLanguage: ['en', 'hi', 'mr'],
+  serviceType: ['Wedding planning', 'Wedding decor', 'Haldi planning', 'Mehndi planning', 'Sangeet planning', 'Reception planning'],
+};
+// Real contact details only: placeholders are never published as structured data.
+if (!contactIsPlaceholder) {
+  business.telephone = contact.phoneHref.replace('tel:', '');
+  business.sameAs = [contact.instagram];
+}
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    business,
+    { '@type': 'WebSite', '@id': `${siteUrl}#website`, url: siteUrl, name: 'The Baraati Club', inLanguage: 'en-IN', publisher: { '@id': `${siteUrl}#business` } },
+  ],
+};
+---
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex, follow" /> : <link rel="canonical" href={canonical} />}
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#4a0e1c" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="The Baraati Club" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The Baraati Club, wedding planners in Mumbai and Navi Mumbai" />
+    <meta property="og:locale" content="en_IN" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script is:inline>
+      (function () {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var d = document.documentElement;
+        d.classList.add('js-motion');
+        setTimeout(function () { if (!window.__motionReady) d.classList.remove('js-motion'); }, 2500);
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header overlay={overlayHeader} />
+    <main id="main">
+      <slot />
+    </main>
+    {contactIsPlaceholder && (
+      <p class="preview-note" role="note">Preview build · the phone, WhatsApp, email and Instagram details on this site are placeholders</p>
+    )}
+    <Footer />
+    {mobileBar && <MobileBar />}
+    <script>
+      import '../scripts/motion';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,96 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { process, promises, images } from '../data/site';
+
+const documents = [
+  { title: 'Wedding brief', text: 'Your functions, guest numbers, customs and priorities, agreed in writing after our first meeting.' },
+  { title: 'Line-by-line budget', text: 'Every category, every vendor, every estimate, updated as decisions are made.' },
+  { title: 'Vendor quotes', text: 'The original quotes, with our recommendation and the reasons for it.' },
+  { title: 'Design concept', text: 'Mood boards, palettes, samples and drawings for each function.' },
+  { title: 'Guest logistics sheet', text: 'Rooms, transport, welcome kits and elder assistance, person by person.' },
+  { title: 'Run-sheets', text: 'Minute-by-minute schedules for every function, shared with your family and every vendor.' },
+];
+---
+<Base title="How We Plan Weddings: First Chai to Vidaai" description="How our Mumbai wedding planners work: consult, concept, vendors, plan and celebrate. One dedicated planner, itemised budgets, shared vendor quotes and run-sheets.">
+  <PageHead
+    title='From first <em class="hl" data-hi="चाय"><span class="hl-en">chai</span></em> to <em class="hl" data-hi="विदाई"><span class="hl-en">vidaai</span></em>.'
+    lede="Great weddings come from listening closely and planning relentlessly. Run-sheets down to the minute, backups for every vendor, nothing left to chance."
+    crumbs={[{ href: '/how-we-work/', label: 'How we work' }]}
+  />
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <ol class="method">
+        {process.map((p, i) => (
+          <li data-reveal>
+            <span class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <h2 class="h3">{p.title}</h2>
+            <p>{p.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--maroon">
+    <div class="wrap docs">
+      <div data-reveal>
+        <h2 class="h2">Honest numbers, on paper.</h2>
+        <p class="lede">Clear quotes, itemised bills and budgets that you control. These documents are yours, and they stay up to date.</p>
+      </div>
+      <ul class="doc-list">
+        {documents.map((d) => <li data-reveal><h3>{d.title}</h3><p>{d.text}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="wrap prom">
+      <div class="prom-img arch" data-reveal-mask>
+        <Image src={images.rituals} alt="Hands pouring rice during a wedding ritual" widths={[600, 900, 1200]} sizes="(max-width: 900px) 100vw, 40vw" />
+        <span class="mood-tag">Mood</span>
+      </div>
+      <div>
+        <h2 class="h2" data-reveal>The Baraati promise.</h2>
+        <ul class="prom-list">
+          {promises.map((p) => (
+            <li data-reveal><Icon name="check" class="tick" /><div><h3>{p.title}</h3><p>{p.text}</p></div></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .method { border-top: 1px solid var(--line); }
+  .method li { display: grid; grid-template-columns: 6rem minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 1rem 3rem; align-items: baseline; padding-block: 2.4rem; border-bottom: 1px solid var(--line); }
+  .num { font-family: var(--font-body); font-weight: 300; letter-spacing: 0.06em; font-variant-numeric: lining-nums tabular-nums; font-size: var(--step-2); color: var(--gold-text); }
+  .method p { color: var(--ink-soft); max-width: 40em; }
+  .docs { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr); gap: 3rem 6rem; }
+  .docs .lede { margin-top: 1.5rem; }
+  .doc-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2.5rem; border-top: 1px solid var(--line-on-maroon); }
+  .doc-list li { padding-block: 1.8rem; border-bottom: 1px solid var(--line-on-maroon); }
+  .doc-list h3 { font-size: var(--step-1); margin-bottom: 0.4rem; color: var(--on-maroon); }
+  .doc-list p { color: var(--on-maroon-soft); font-size: var(--step--1); }
+  .prom { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: 3rem clamp(3rem, 7vw, 7rem); align-items: center; }
+  .prom-img { position: relative; aspect-ratio: 4 / 5; }
+  .prom-list { margin-top: 2.5rem; display: grid; gap: 1.5rem; }
+  .prom-list li { display: grid; grid-template-columns: auto 1fr; gap: 1rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+  .prom-list h3 { font-size: var(--step-1); margin-bottom: 0.3rem; }
+  .prom-list p { color: var(--ink-soft); font-size: var(--step--1); }
+  .tick { width: 1.35rem; height: 1.35rem; color: var(--gold-text); margin-top: 0.2rem; }
+  @media (max-width: 900px) {
+    .method li { grid-template-columns: 4rem 1fr; }
+    .method p { grid-column: 2; }
+    .docs, .prom { grid-template-columns: minmax(0, 1fr); }
+    .prom-img { max-width: 26rem; }
+  }
+  @media (max-width: 600px) { .doc-list { grid-template-columns: minmax(0, 1fr); } }
+</style>

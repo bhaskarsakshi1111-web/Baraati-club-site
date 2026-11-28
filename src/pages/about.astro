@@ -1,0 +1,67 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import CtaBand from '../components/CtaBand.astro';
+import logo from '../assets/brand/logo-round.png';
+import { images } from '../data/site';
+---
+<Base title="About The Baraati Club | Mumbai Wedding Planners" description="Born from the baraat: The Baraati Club is a Mumbai and Navi Mumbai wedding planning team of designers, planners and hospitality people. Parivaar first, always.">
+  <PageHead
+    title='Born from the <em class="hl" data-hi="बारात"><span class="hl-en">baraat</span></em>.'
+    lede="The best part of any Indian wedding is the feeling of the baraat — music, family, and everyone dancing together."
+    crumbs={[{ href: '/about/', label: 'About' }]}
+  />
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap story">
+      <div class="story-img arch" data-reveal-mask>
+        <Image src={images.mehndi} alt="Hands decorated with fine henna resting among marigold garlands" widths={[600, 900, 1200]} sizes="(max-width: 900px) 100vw, 42vw" />
+        <span class="mood-tag">Mood</span>
+      </div>
+      <div class="prose story-text">
+        <h2 class="h2" data-reveal>Our story.</h2>
+        <p data-reveal>The Baraati Club was founded to bring that feeling to every function. We are a team of designers, planners and hospitality people who believe great weddings come from listening closely and planning relentlessly.</p>
+        <p data-reveal>Whether it is an intimate Haldi at home or a three-day celebration, you get the same dedication: one planner, one plan, and a crew that shows up early.</p>
+        <p data-reveal>We work only in Mumbai and Navi Mumbai. Staying close to home means we know the venues, the vendors and the traffic, and we can always meet you for chai.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--maroon">
+    <div class="wrap beliefs">
+      <div class="seal" data-reveal>
+        <Image src={logo} alt="The Baraati Club emblem" width={320} height={320} />
+      </div>
+      <div>
+        <h2 class="h2" data-reveal>What we stand for.</h2>
+        <dl class="belief-list">
+          <div data-reveal><dt><em class="hl" data-hi="परिवार"><span class="hl-en">Parivaar</span></em> first.</dt><dd>We plan with both families, respecting every tradition and every elder’s wish.</dd></div>
+          <div data-reveal><dt>Honest numbers.</dt><dd>Clear quotes, itemised bills and budgets that you control.</dd></div>
+          <div data-reveal><dt>Obsessive detail.</dt><dd>Run-sheets down to the minute, backups for every vendor, nothing left to chance.</dd></div>
+          <div data-reveal><dt>Pure joy.</dt><dd>We are the baraatis at heart — we want you dancing, not worrying.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .story { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr); gap: 3rem clamp(3rem, 7vw, 7rem); align-items: center; }
+  .story-img { position: relative; aspect-ratio: 4 / 5; }
+  .story-text { display: grid; gap: 1.25rem; }
+  .story-text h2 { color: var(--ink); margin-bottom: 0.5rem; }
+  .beliefs { display: grid; grid-template-columns: minmax(0, 0.6fr) minmax(0, 1.4fr); gap: 3rem 6rem; align-items: start; }
+  .seal :global(img) { width: min(16rem, 100%); }
+  .belief-list { margin: 2.5rem 0 0; border-top: 1px solid var(--line-on-maroon); }
+  .belief-list div { padding-block: 1.6rem; border-bottom: 1px solid var(--line-on-maroon); }
+  dt { font-family: var(--font-display); font-size: var(--step-1); margin-bottom: 0.4rem; }
+  dd { margin: 0; color: var(--on-maroon-soft); max-width: 44em; }
+  @media (max-width: 900px) {
+    .story, .beliefs { grid-template-columns: minmax(0, 1fr); }
+    .story-img { max-width: 28rem; }
+    .seal :global(img) { width: 9rem; }
+  }
+</style>

@@ -1,0 +1,28 @@
+---
+import Icon from './Icon.astro';
+import { contact, whatsappLink } from '../data/site';
+---
+<div class="mobile-bar" aria-label="Quick contact">
+  <a href={whatsappLink()} target="_blank" rel="noopener"><Icon name="whatsapp" />WhatsApp</a>
+  <a href={contact.phoneHref}><Icon name="phone" />Call</a>
+  <a href="/enquire/" class="primary">Enquire</a>
+</div>
+<style>
+  .mobile-bar { display: none; }
+  @media (max-width: 560px) {
+    .mobile-bar {
+      display: grid; grid-template-columns: 1fr 1fr 1.2fr;
+      position: fixed; inset: auto 0 0 0; z-index: 40;
+      background: var(--maroon-deep); border-top: 1px solid var(--line-on-maroon);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .mobile-bar a {
+      display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+      min-height: 3.6rem; color: var(--on-maroon); text-decoration: none;
+      font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 500;
+    }
+    .mobile-bar a + a { border-left: 1px solid var(--line-on-maroon); }
+    .mobile-bar .primary { background: var(--gold); color: var(--maroon-deep); border: 0; }
+    .mobile-bar svg { width: 1.15rem; height: 1.15rem; }
+  }
+</style>
