@@ -21,7 +21,7 @@ All in `src/data/site.ts` unless noted.
 - [ ] `contact.whatsapp`: WhatsApp number, digits only with country code (e.g. `919820012345`)
 - [ ] `contact.email`: real email address
 - [ ] `contact.instagram`, `contact.instagramHandle`: real Instagram profile
-- [ ] `web3formsKey` (optional): a free key from web3forms.com, so enquiries also arrive by email. While it is empty, the enquiry form opens WhatsApp with the details pre-filled.
+- [ ] `enquirySheetUrl` (optional): the Google Apps Script Web app URL from `scripts/enquiries-sheet.gs` (setup steps are at the top of that file). Every enquiry is then saved to a Google Sheet and emailed as an alert. The form always opens WhatsApp with the details pre-filled as well.
 - [ ] `astro.config.mjs` → `site`: the real domain (used for the sitemap, canonical URLs and social previews)
 - [ ] When real events happen, replace the mood photographs in `src/assets/mood/` with your own work and drop the "Mood" labels.
 

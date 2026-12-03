@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import Icon from '../components/Icon.astro';
-import { contact, contactIsPlaceholder, functions, offerings, whatsappLink, web3formsKey } from '../data/site';
+import { contact, contactIsPlaceholder, functions, offerings, whatsappLink, enquirySheetUrl } from '../data/site';
 
 const guestRanges = ['Under 100', '100 – 250', '250 – 500', '500 – 1,000', 'Over 1,000'];
 const areaOptions = ['South Mumbai', 'Western suburbs', 'Central suburbs', 'Navi Mumbai', 'Not decided yet'];
@@ -19,7 +19,7 @@ const roles = ['Bride', 'Groom', 'Parent', 'Family member', 'Other'];
   <section class="section" style="padding-top:0">
     <div class="wrap enquire">
       <div class="form-col">
-        <form id="enquiry" class="enquiry" novalidate data-key={web3formsKey} data-wa={contact.whatsapp} data-preview={contactIsPlaceholder ? "true" : undefined}>
+        <form id="enquiry" class="enquiry" novalidate data-sheet={enquirySheetUrl || undefined} data-wa={contact.whatsapp} data-preview={contactIsPlaceholder ? "true" : undefined}>
           <ol class="progress" aria-label="Progress">
             <li class="is-current" data-progress="1"><span>1</span>The wedding</li>
             <li data-progress="2"><span>2</span>The details</li>
@@ -123,6 +123,7 @@ const roles = ['Bride', 'Groom', 'Parent', 'Family member', 'Other'];
             <button type="button" class="btn btn--maroon" data-next>Continue <Icon name="arrow" /></button>
             <button type="submit" class="btn" data-submit hidden>Send enquiry <Icon name="arrow" /></button>
           </div>
+          <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
           <p class="form-status error" role="alert" data-status hidden></p>
         </form>
 
@@ -157,6 +158,7 @@ const roles = ['Bride', 'Groom', 'Parent', 'Family member', 'Other'];
 </Base>
 
 <style>
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
   .enquire { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.8fr); gap: 3rem clamp(3rem, 6vw, 6rem); align-items: start; }
 
   .progress { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin-bottom: 3rem; counter-reset: s; }
@@ -305,7 +307,7 @@ const roles = ['Bride', 'Groom', 'Parent', 'Family member', 'Other'];
       const lines: string[] = [];
       const seen = new Set<string>();
       for (const key of data.keys()) {
-        if (seen.has(key)) continue;
+        if (seen.has(key) || key === 'website') continue;
         seen.add(key);
         const vals = data.getAll(key).map(String).filter(Boolean);
         if (vals.length) lines.push(`${key}: ${vals.join(', ')}`);
@@ -318,23 +320,28 @@ const roles = ['Bride', 'Groom', 'Parent', 'Family member', 'Other'];
       if (!validate(2)) return;
       status.hidden = true;
       const name = (form.querySelector<HTMLInputElement>('#name')!.value || '').trim().split(' ')[0];
-      const key = form.dataset.key;
+      const sheetUrl = form.dataset.sheet;
       const lines = summary();
       submit.disabled = true;
       try {
         if (form.dataset.preview === 'true') {
           // Pre-launch: the studio's number is a placeholder, so nothing can be delivered.
           success.querySelector('[data-success-text]')!.textContent = 'This is a preview of the site. The studio’s WhatsApp number isn’t connected yet, so your details have not been sent anywhere.';
-        } else if (key) {
-          const body = Object.fromEntries(lines.map((l) => { const i = l.indexOf(': '); return [l.slice(0, i), l.slice(i + 2)]; }));
-          const res = await fetch('https://api.web3forms.com/submit', {
-            method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-            body: JSON.stringify({ access_key: key, subject: 'New wedding enquiry', from_name: 'The Baraati Club website', ...body }),
-          });
-          if (!res.ok) throw new Error('send failed');
         } else {
           const text = `Hello The Baraati Club, I'd like to plan a wedding.\n\n${lines.join('\n')}`;
           const url = `https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(text)}`;
+          // Save every enquiry to the studio's Google Sheet (which also emails an alert), so none is lost
+          // if the visitor never presses send in WhatsApp. text/plain + no-cors avoids a CORS preflight;
+          // keepalive lets the request finish while the phone switches to the WhatsApp app.
+          if (sheetUrl) {
+            const fields = Object.fromEntries(lines.map((l) => { const i = l.indexOf(': '); return [l.slice(0, i), l.slice(i + 2)]; }));
+            const website = form.querySelector<HTMLInputElement>('input[name="website"]')!.value;
+            fetch(sheetUrl, {
+              method: 'POST', mode: 'no-cors', keepalive: true,
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({ ...fields, Page: location.pathname + location.search, website }),
+            }).catch(() => {});
+          }
           window.open(url, '_blank', 'noopener');
           const again = success.querySelector<HTMLAnchorElement>('[data-success-wa]')!;
           again.href = url; again.hidden = false;

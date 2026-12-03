@@ -35,8 +35,13 @@ if (contactIsPlaceholder) {
   console.warn('\n[The Baraati Club] Contact details in src/data/site.ts are placeholders. Replace them before launch.\n');
 }
 
-/** Optional: a Web3Forms access key. Left empty, enquiries are handed to WhatsApp instead. */
-export const web3formsKey = '';
+/**
+ * Optional: the Google Apps Script Web app URL that saves enquiries to a Google Sheet and emails an alert
+ * (script and setup steps: scripts/enquiries-sheet.gs). Enquiries always open WhatsApp; with a URL set,
+ * every enquiry is also saved to the sheet, even if the visitor never presses send in WhatsApp.
+ */
+export const enquirySheetUrl =
+  'https://script.google.com/macros/s/AKfycbzGrBBAB_fjwhbXYUb43EUoROFz3hR6paRfcKOjWb6V5uHN8eIy2Vn2-2o3_rVT_1kl/exec';
 
 export const whatsappLink = (text = 'Hello The Baraati Club, I would like to plan a wedding.') =>
   `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(text)}`;
