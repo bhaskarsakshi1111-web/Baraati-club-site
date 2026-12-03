@@ -340,6 +340,95 @@ export const areas = {
   naviMumbai: ['Vashi', 'Sanpada', 'Nerul', 'Seawoods', 'CBD Belapur', 'Kharghar', 'Airoli'],
 };
 
+/**
+ * City landing pages (/wedding-planner-mumbai/, /wedding-planner-navi-mumbai/).
+ * Local planning detail only. No claims of past events, venues partnered or clients served.
+ */
+export interface CityPage {
+  slug: string;
+  name: string;
+  devanagari: string;
+  seoTitle: string;
+  seoDescription: string;
+  lede: string;
+  intro: string[];
+  image: ImageMetadata;
+  imageAlt: string;
+  areas: string[];
+  venues: { title: string; text: string }[];
+  considerations: { title: string; text: string }[];
+  faqs: { q: string; a: string }[];
+}
+
+export const cities: CityPage[] = [
+  {
+    slug: 'mumbai',
+    name: 'Mumbai',
+    devanagari: 'मुंबई',
+    seoTitle: 'Wedding Planner in Mumbai',
+    seoDescription:
+      'Wedding planner in Mumbai for haldi, mehndi, sangeet, baraat, pheras, reception and decor. Hotels, banquet halls, lawns and homes, from SoBo to Borivali.',
+    lede: 'Hotel ballrooms in South Mumbai, banquet halls in the suburbs, club lawns and building terraces. One crew plans every function, from the haldi to the vidaai.',
+    intro: [
+      'The Baraati Club plans weddings across Mumbai, from South Mumbai hotels to banquet halls in Andheri, Goregaon and Borivali. We plan the whole wedding week or a single function: haldi, mehndi, sangeet, baraat and pheras, reception and decor.',
+      'A Mumbai wedding is planned around things a template never covers: venue curfews, traffic between functions, building society rules for a terrace haldi, and a monsoon that can arrive in June. We plan for each of them in writing, before anything is booked.',
+    ],
+    image: hero,
+    imageAlt: 'A ballroom wedding mandap glowing beneath a crystal chandelier',
+    areas: areas.mumbai,
+    venues: [
+      { title: 'Hotel ballrooms', text: 'In South Mumbai, Worli, Juhu and Powai, with in-house catering and fixed setup windows that the decor is planned around.' },
+      { title: 'Banquet halls', text: 'The suburbs’ wedding workhorses, from Andheri to Borivali. We check each hall’s timings and vendor rules before you sign.' },
+      { title: 'Club lawns', text: 'Open-air sangeets and receptions, with a sound plan for the curfew and a covered plan B for the weather.' },
+      { title: 'Homes and terraces', text: 'Haldi and mehndi at home or on the building terrace, with society permissions, protected floors and clean-up arranged.' },
+    ],
+    considerations: [
+      { title: 'Curfews, planned to the minute', text: 'Outdoor loudspeakers normally have to stop at 10 pm under the noise rules, and many venues set their own cut-off. We run the sangeet and the baraat to the clock, so the music never stops mid-song.' },
+      { title: 'Traffic between functions', text: 'Guests may cross the city between the mehndi and the sangeet. Function timings, transport and valet are planned around Mumbai traffic, not around the map.' },
+      { title: 'A baraat on city roads', text: 'A baraat on a public road may need police permission and a planned route. We arrange both in advance wherever they apply.' },
+      { title: 'A monsoon plan', text: 'Weddings between June and September get a covered or indoor plan B for every outdoor function, priced before you decide.' },
+    ],
+    faqs: [
+      { q: 'Which parts of Mumbai do you cover?', a: 'All of Mumbai, including South Mumbai, Worli and Lower Parel, Bandra, Juhu, Andheri, Goregaon, Powai and Borivali. If your venue is somewhere else in the city, ask us.' },
+      { q: 'Can you help us choose a wedding venue in Mumbai?', a: 'Yes. We shortlist venues against your guest count, dates, functions and budget, visit them with you, and share every quote before you book.' },
+      { q: 'Can the haldi or mehndi be at home in a Mumbai building?', a: 'Yes. We plan home and terrace functions around your society’s rules: timings, lift use, protected floors and clean-up afterwards.' },
+    ],
+  },
+  {
+    slug: 'navi-mumbai',
+    name: 'Navi Mumbai',
+    devanagari: 'नवी मुंबई',
+    seoTitle: 'Wedding Planner in Navi Mumbai',
+    seoDescription:
+      'Wedding planner in Navi Mumbai for haldi, mehndi, sangeet, baraat, pheras, reception and decor. Lawns, banquet halls and hotels from Vashi to Kharghar.',
+    lede: 'Open lawns, banquet halls and hotels from Vashi to Kharghar. One crew plans every function, and gets your Mumbai guests there on time.',
+    intro: [
+      'We plan weddings across Navi Mumbai: Vashi, Sanpada, Nerul, Seawoods, CBD Belapur, Kharghar and Airoli. Every function, or just the one you need: haldi, mehndi, sangeet, baraat and pheras, reception and decor.',
+      'Navi Mumbai’s planned nodes and open grounds give a wedding room that a crowded city venue cannot: bigger lawns, a longer baraat, an outdoor mandap. The trade-off is distance, so guest travel and timing are planned as carefully as the decor.',
+    ],
+    image: pheras,
+    imageAlt: 'A couple seated under a floral mandap during their pheras',
+    areas: areas.naviMumbai,
+    venues: [
+      { title: 'Lawns and open grounds', text: 'For an outdoor mandap or a sangeet under the sky, with power backup, lighting, toilets and a rain plan arranged.' },
+      { title: 'Banquet halls', text: 'Across Vashi, Nerul, Belapur and Kharghar, compared on guest count, timings, packages and vendor rules before you book.' },
+      { title: 'Hotels', text: 'For receptions and cocktail evenings, and for blocks of rooms when family arrives from out of town.' },
+      { title: 'Homes and clubhouses', text: 'Haldi and mehndi at home, on the terrace or in your society’s clubhouse, with permissions and clean-up arranged.' },
+    ],
+    considerations: [
+      { title: 'Guests coming from Mumbai', text: 'Many guests will drive in over the Vashi bridges or the Atal Setu. Everyone gets timings, a map pin and parking details, so they arrive before the muhurat.' },
+      { title: 'Family flying in', text: 'Out-of-town guests can land at Navi Mumbai’s airport or in Mumbai. We plan pickups, hotel blocks and welcome kits around both.' },
+      { title: 'Outdoor functions, done properly', text: 'Open lawns need generators, lighting, toilets and a covered plan B. We arrange all of it and check it on the day, before the first guest arrives.' },
+      { title: 'The 10 pm cut-off', text: 'Outdoor music normally stops at 10 pm here too. The evening’s running order is built so the best moments land before it.' },
+    ],
+    faqs: [
+      { q: 'Which parts of Navi Mumbai do you cover?', a: 'All of Navi Mumbai, including Vashi, Sanpada, Nerul, Seawoods, CBD Belapur, Kharghar and Airoli. If your venue is somewhere else nearby, ask us.' },
+      { q: 'Most of our guests live in Mumbai. Can you plan for that?', a: 'Yes. We plan function timings, guest transport and parking so Mumbai guests arrive on time, and can arrange cars or coaches from set pickup points.' },
+      { q: 'Do you plan outdoor weddings on lawns in Navi Mumbai?', a: 'Yes, with power backup, lighting, toilets and a covered rain plan, all arranged in advance and checked on the day.' },
+    ],
+  },
+];
+
 export const faqs = [
   {
     q: 'Which areas do you work in?',

@@ -149,10 +149,12 @@ import { images, services, process, promises, offerings, areas, faqs, whatsappLi
         <div>
           <h3>Mumbai</h3>
           <ul>{areas.mumbai.map((a) => <li>{a}</li>)}</ul>
+          <a class="link-arrow area-link" href="/wedding-planner-mumbai/">Weddings in Mumbai <Icon name="arrow" /></a>
         </div>
         <div>
           <h3>Navi Mumbai</h3>
           <ul>{areas.naviMumbai.map((a) => <li>{a}</li>)}</ul>
+          <a class="link-arrow area-link" href="/wedding-planner-navi-mumbai/">Weddings in Navi Mumbai <Icon name="arrow" /></a>
         </div>
       </div>
     </div>
@@ -244,6 +246,7 @@ import { images, services, process, promises, offerings, areas, faqs, whatsappLi
   .area-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
   .area-cols h3 { font-size: var(--step-1); color: var(--gold); padding-bottom: 0.9rem; border-bottom: 1px solid var(--line-on-maroon); margin-bottom: 1rem; }
   .area-cols li { color: var(--on-maroon-soft); padding-block: 0.3rem; }
+  .area-link { margin-top: 1.25rem; }
 
   /* FAQ */
   .faq-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr); gap: 3rem 6rem; }

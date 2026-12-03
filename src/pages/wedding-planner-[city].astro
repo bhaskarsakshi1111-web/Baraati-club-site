@@ -1,0 +1,135 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import FunctionsIndex from '../components/FunctionsIndex.astro';
+import FaqList from '../components/FaqList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { cities, whatsappLink, type CityPage } from '../data/site';
+
+export function getStaticPaths() {
+  return cities.map((c) => ({ params: { city: c.slug }, props: { c } }));
+}
+interface Props { c: CityPage }
+const { c } = Astro.props;
+const other = cities.find((x) => x.slug !== c.slug)!;
+const path = `/wedding-planner-${c.slug}/`;
+const pageUrl = new URL(path, Astro.site).toString();
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  '@id': `${pageUrl}#service`,
+  name: `Wedding planning in ${c.name}`,
+  serviceType: 'Wedding planning',
+  description: c.seoDescription,
+  url: pageUrl,
+  provider: { '@id': new URL('/#business', Astro.site).toString() },
+  areaServed: { '@type': 'City', name: c.name },
+};
+---
+<Base title={c.seoTitle} description={c.seoDescription} ogImage={c.image}>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <PageHead
+    title={`Wedding planners in <em class="hl" data-hi="${c.devanagari}"><span class="hl-en">${c.name}</span></em>.`}
+    lede={c.lede}
+    crumbs={[{ href: path, label: `Weddings in ${c.name}` }]}
+  />
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap story">
+      <div class="story-img arch" data-reveal-mask>
+        <Image src={c.image} alt={c.imageAlt} widths={[600, 900, 1200]} sizes="(max-width: 900px) 100vw, 42vw" />
+        <span class="mood-tag">Mood</span>
+      </div>
+      <div class="prose story-text">
+        <h2 class="h2" data-reveal>One crew for the whole wedding week.</h2>
+        {c.intro.map((p) => <p data-reveal>{p}</p>)}
+        <div class="btn-row" data-reveal>
+          <a class="btn btn--maroon" href="/enquire/">Plan your wedding <Icon name="arrow" /></a>
+          <a class="btn btn--ghost" href={whatsappLink(`Hello The Baraati Club, I would like to plan a wedding in ${c.name}.`)} target="_blank" rel="noopener"><Icon name="whatsapp" />WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--maroon">
+    <div class="wrap where">
+      <div data-reveal>
+        <h2 class="h2">Where we plan in {c.name}.</h2>
+        <ul class="area-list">{c.areas.map((a) => <li>{a}</li>)}</ul>
+      </div>
+      <ul class="venues">
+        {c.venues.map((v) => <li data-reveal><h3>{v.title}</h3><p>{v.text}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap local">
+      <div data-reveal>
+        <h2 class="h2">What a {c.name} wedding needs.</h2>
+        <p class="lede">The local details that decide whether a wedding runs on time.</p>
+      </div>
+      <ul class="needs">
+        {c.considerations.map((n) => (
+          <li data-reveal><Icon name="check" class="tick" /><div><h3>{n.title}</h3><p>{n.text}</p></div></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="wrap">
+      <div class="block-head" data-reveal>
+        <h2 class="h2">Every function in {c.name}.</h2>
+        <a class="link-arrow" href="/services/">All services <Icon name="arrow" /></a>
+      </div>
+      <FunctionsIndex />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap faq-grid">
+      <div data-reveal>
+        <h2 class="h2">Planning in {c.name}: your questions.</h2>
+        <div class="faq-links">
+          <a class="link-arrow" href="/faq/">All questions <Icon name="arrow" /></a>
+          <a class="link-arrow" href={`/wedding-planner-${other.slug}/`}>Weddings in {other.name} <Icon name="arrow" /></a>
+        </div>
+      </div>
+      <FaqList items={c.faqs} />
+    </div>
+  </section>
+
+  <CtaBand text={`Now booking wedding season across ${c.name}.`} />
+</Base>
+
+<style>
+  .story { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr); gap: 3rem clamp(3rem, 7vw, 7rem); align-items: center; }
+  .story-img { position: relative; aspect-ratio: 4 / 5; }
+  .story-text { display: grid; gap: 1.25rem; }
+  .story-text h2 { color: var(--ink); margin-bottom: 0.5rem; }
+  .story-text .btn-row { margin-top: 0.75rem; }
+  .where { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr); gap: 3rem 6rem; align-items: start; }
+  .area-list { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; color: var(--on-maroon-soft); }
+  .venues { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2.5rem; border-top: 1px solid var(--line-on-maroon); }
+  .venues li { padding-block: 1.8rem; border-bottom: 1px solid var(--line-on-maroon); }
+  .venues h3 { font-size: var(--step-1); margin-bottom: 0.4rem; color: var(--on-maroon); }
+  .venues p { color: var(--on-maroon-soft); font-size: var(--step--1); }
+  .local { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr); gap: 3rem 6rem; align-items: start; }
+  .local .lede { margin-top: 1.5rem; }
+  .needs { display: grid; gap: 1.5rem; }
+  .needs li { display: grid; grid-template-columns: auto 1fr; gap: 1rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+  .needs h3 { font-size: var(--step-1); margin-bottom: 0.3rem; }
+  .needs p { color: var(--ink-soft); font-size: var(--step--1); max-width: 44em; }
+  .tick { width: 1.35rem; height: 1.35rem; color: var(--gold-text); margin-top: 0.2rem; }
+  .block-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 1rem 2rem; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+  .faq-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 3rem 6rem; align-items: start; }
+  .faq-links { margin-top: 1.5rem; display: grid; gap: 0.75rem; justify-items: start; }
+  @media (max-width: 900px) {
+    .story, .where, .local, .faq-grid { grid-template-columns: minmax(0, 1fr); }
+    .story-img { max-width: 28rem; }
+  }
+  @media (max-width: 600px) { .venues { grid-template-columns: minmax(0, 1fr); } }
+</style>
