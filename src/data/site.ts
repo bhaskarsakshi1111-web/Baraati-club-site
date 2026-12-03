@@ -57,6 +57,8 @@ export interface WeddingFunction {
   handle: string[];
   details: string[];
   sampleDay: { time: string; item: string }[];
+  /** Visible keyword line under the H1, e.g. "Haldi ceremony planning & decor in Mumbai". */
+  h1Line: string;
   seoTitle: string;
   seoDescription: string;
 }
@@ -94,6 +96,7 @@ export const functions: WeddingFunction[] = [
       { time: '12:00', item: 'Brunch service, wash and change' },
       { time: '13:30', item: 'Venue turned over for the next function' },
     ],
+    h1Line: 'Haldi ceremony planning & decor in Mumbai',
     seoTitle: 'Haldi Ceremony Planning & Decor in Mumbai',
     seoDescription:
       'Haldi planning and marigold decor across Mumbai and Navi Mumbai: setup, ritual items, music, brunch and clean-up, handled end to end.',
@@ -130,6 +133,7 @@ export const functions: WeddingFunction[] = [
       { time: '19:00', item: 'Dance and dinner' },
       { time: '22:00', item: 'Close and overnight decor change' },
     ],
+    h1Line: 'Mehndi ceremony planning & decor in Mumbai',
     seoTitle: 'Mehndi Ceremony Planning & Decor in Mumbai',
     seoDescription:
       'Mehndi planning across Mumbai and Navi Mumbai: artists, seating, decor, music and food, organised so the bride can simply sit back.',
@@ -166,6 +170,7 @@ export const functions: WeddingFunction[] = [
       { time: '22:00', item: 'Dinner and open dance floor' },
       { time: '23:45', item: 'Close, ahead of venue curfew' },
     ],
+    h1Line: 'Sangeet night planning in Mumbai',
     seoTitle: 'Sangeet Night Planning in Mumbai',
     seoDescription:
       'Sangeet planning in Mumbai and Navi Mumbai: stage, sound, light, choreography coordination, cue sheets and hospitality.',
@@ -202,7 +207,8 @@ export const functions: WeddingFunction[] = [
       { time: '20:10', item: 'Pheras begin at the muhurat' },
       { time: '22:00', item: 'Vidaai' },
     ],
-    seoTitle: 'Baraat & Pheras: Wedding Day Planning in Mumbai',
+    h1Line: 'Baraat, pheras & wedding day planning in Mumbai',
+    seoTitle: 'Baraat & Wedding Day Planning in Mumbai',
     seoDescription:
       'Wedding day planning across Mumbai and Navi Mumbai: baraat, milni, mandap, muhurat-led run-sheet and family coordination.',
   },
@@ -238,7 +244,8 @@ export const functions: WeddingFunction[] = [
       { time: '20:30', item: 'Dinner service' },
       { time: '23:00', item: 'Send-off' },
     ],
-    seoTitle: 'Wedding Reception Planning & Decor in Mumbai',
+    h1Line: 'Wedding reception planning & decor in Mumbai',
+    seoTitle: 'Wedding Reception Planning in Mumbai',
     seoDescription:
       'Reception planning in Mumbai and Navi Mumbai: venue design, stage flow, catering coordination, guest management and send-off.',
   },
@@ -274,6 +281,7 @@ export const functions: WeddingFunction[] = [
       { time: 'Week 8', item: 'Final drawings signed off' },
       { time: 'Event day', item: 'On-site build and supervision' },
     ],
+    h1Line: 'Wedding decor & design in Mumbai and Navi Mumbai',
     seoTitle: 'Wedding Decorators in Mumbai & Navi Mumbai',
     seoDescription:
       'Wedding decor and design across Mumbai and Navi Mumbai: concept, florals, mandap, stage and lighting, with vendors managed end to end.',
